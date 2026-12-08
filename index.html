@@ -286,11 +286,10 @@ html[data-embed] .quick{display:none}
     <div class="partners" id="partnerList"></div>
   </section>
 
-  <section id="apply">
-    <div class="badge"><span data-badge>견적 &amp; 신청서</span></div>
+  <section id="estimate">
+    <div class="badge"><span data-badge>견적표</span></div>
     <div class="apply">
       <div class="card">
-        <h3>예상 견적표</h3>
         <p class="desc">원하시는 타입과 옵션을 고르면 예상 금액이 바로 계산돼요.</p>
         <div class="est-group"><h4>기본 리깅</h4><div class="types" id="typeList"></div></div>
         <div id="groupList"></div>
@@ -298,9 +297,14 @@ html[data-embed] .quick{display:none}
         <div class="total"><span>예상 금액</span><strong id="total">0원</strong></div>
         <p class="total-note" id="totalNote"></p>
       </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="badge"><span data-badge>신청서</span></div>
+    <div class="apply">
       <div class="card">
-        <h3>신청서</h3>
-        <p class="desc">칸을 누르면 안내 문구가 사라져요. 다 적은 뒤 <b>복사하기</b>를 눌러 문의에 붙여 넣어 주세요.</p>
+        <p class="desc">칸을 누르면 안내 문구가 사라져요. 다 적은 뒤 <b>복사하기</b>를 누르면 위 견적표에서 고른 내용까지 한 번에 복사돼요. 문의에 붙여 넣어 주세요.</p>
         <div id="formList"></div>
         <div class="btns"><button class="btn copy" id="copyBtn">견적 + 신청서 복사하기</button><button class="btn reset" id="resetBtn">초기화</button></div>
         <button class="ask-btn" id="askBtn">문의하기</button>
@@ -333,6 +337,7 @@ html[data-embed] .quick{display:none}
   <a class="q" href="#showcase">샘플</a>
   <a class="q" href="#provide">제공목록</a>
   <a class="q" href="#partners">협업작가</a>
+  <a class="q" href="#estimate">견적표</a>
   <a class="q" href="#apply">신청서</a>
   <a class="q" href="#guide">주의사항</a>
   <a class="up" href="#intro">↑ 맨 위로</a>
