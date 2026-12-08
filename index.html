@@ -246,30 +246,6 @@ html[data-embed] .quick{display:none}
     </div>
   </section>
 
-  <section id="guide">
-    <div class="bunny">
-      <svg class="ears" viewBox="0 0 600 280" aria-hidden="true">
-        <defs><linearGradient id="earIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9d9"/><stop offset=".65" stop-color="#ffc4c4"/><stop offset="1" stop-color="#f5a3a3"/></linearGradient></defs>
-        <path d="M70 280 C38 170 38 46 112 12 C168 -12 228 60 250 160 C258 200 262 240 262 280 Z" fill="#fff"/>
-        <path d="M100 262 C80 180 80 70 126 44 C168 22 206 88 222 168 C228 200 230 230 230 262 Z" fill="url(#earIn)"/>
-        <path d="M530 280 C562 170 562 46 488 12 C432 -12 372 60 350 160 C342 200 338 240 338 280 Z" fill="#fff"/>
-        <path d="M500 262 C520 180 520 70 474 44 C432 22 394 88 378 168 C372 200 370 230 370 262 Z" fill="url(#earIn)"/>
-        <g fill="#fff"><circle cx="150" cy="226" r="20"/><circle cx="176" cy="216" r="24"/><circle cx="202" cy="228" r="18"/><circle cx="398" cy="228" r="18"/><circle cx="424" cy="216" r="24"/><circle cx="450" cy="226" r="20"/></g>
-      </svg>
-      <div class="face">
-        <div class="badge"><span data-badge>안내사항</span></div>
-        <div id="guideList"></div>
-      </div>
-      <div class="tail"></div>
-    </div>
-  </section>
-
-  <section id="partners">
-    <div class="badge"><span data-badge>협업 작가</span></div>
-    <p class="sub-note">카드를 누르면 <b>작가님 페이지</b>가 새 탭으로 열려요</p>
-    <div class="partners" id="partnerList"></div>
-  </section>
-
   <section id="portfolio">
     <div class="badge"><span data-badge>포트폴리오</span></div>
     <div class="pf-viewer" id="pfViewer"></div>
@@ -304,6 +280,12 @@ html[data-embed] .quick{display:none}
     <div class="lines" id="usageList"></div>
   </section>
 
+  <section id="partners">
+    <div class="badge"><span data-badge>협업 작가</span></div>
+    <p class="sub-note">카드를 누르면 <b>작가님 페이지</b>가 새 탭으로 열려요</p>
+    <div class="partners" id="partnerList"></div>
+  </section>
+
   <section id="apply">
     <div class="badge"><span data-badge>견적 &amp; 신청서</span></div>
     <div class="apply">
@@ -325,14 +307,34 @@ html[data-embed] .quick{display:none}
       </div>
     </div>
   </section>
+
+  <section id="guide">
+    <div class="bunny">
+      <svg class="ears" viewBox="0 0 600 280" aria-hidden="true">
+        <defs><linearGradient id="earIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9d9"/><stop offset=".65" stop-color="#ffc4c4"/><stop offset="1" stop-color="#f5a3a3"/></linearGradient></defs>
+        <path d="M70 280 C38 170 38 46 112 12 C168 -12 228 60 250 160 C258 200 262 240 262 280 Z" fill="#fff"/>
+        <path d="M100 262 C80 180 80 70 126 44 C168 22 206 88 222 168 C228 200 230 230 230 262 Z" fill="url(#earIn)"/>
+        <path d="M530 280 C562 170 562 46 488 12 C432 -12 372 60 350 160 C342 200 338 240 338 280 Z" fill="#fff"/>
+        <path d="M500 262 C520 180 520 70 474 44 C432 22 394 88 378 168 C372 200 370 230 370 262 Z" fill="url(#earIn)"/>
+        <g fill="#fff"><circle cx="150" cy="226" r="20"/><circle cx="176" cy="216" r="24"/><circle cx="202" cy="228" r="18"/><circle cx="398" cy="228" r="18"/><circle cx="424" cy="216" r="24"/><circle cx="450" cy="226" r="20"/></g>
+      </svg>
+      <div class="face">
+        <div class="badge"><span data-badge>주의사항</span></div>
+        <div id="guideList"></div>
+      </div>
+      <div class="tail"></div>
+    </div>
+  </section>
 </main>
 
 <nav class="quick" aria-label="바로가기">
   <a class="q-top" href="#intro" aria-label="맨 위로"><img id="qPf" alt=""></a>
-  <a class="q" href="#guide">안내</a>
-  <a class="q" href="#partners">협업작가</a>
   <a class="q" href="#portfolio">포폴</a>
+  <a class="q" href="#showcase">샘플</a>
+  <a class="q" href="#provide">제공목록</a>
+  <a class="q" href="#partners">협업작가</a>
   <a class="q" href="#apply">신청서</a>
+  <a class="q" href="#guide">주의사항</a>
   <a class="up" href="#intro">↑ 맨 위로</a>
 </nav>
 <div class="toast" id="toast"></div>
