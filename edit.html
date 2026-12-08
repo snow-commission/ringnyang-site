@@ -134,6 +134,8 @@ function rows(p,fields,addLabel,opts={}){
     if(kind==="img")return '<img class="thumb" src="'+esc(viewSrc(v))+'" alt="">';
     if(kind==="chk")return '<label class="chk"><input type="checkbox" data-chk="'+path+'"'+(v?" checked":"")+'>'+nm+'</label>';
     if(kind==="lines")return '<div><small>'+nm+'</small><textarea class="t" data-lines="'+path+'" rows="'+Math.max(3,(v||[]).length+1)+'">'+esc((v||[]).join("\n"))+'</textarea></div>';
+    if(kind==="zoom")return '<div><small>'+nm+'</small><input class="t" type="number" min="1" max="3" step="0.05" data-float="'+path+'" value="'+esc(v||1)+'"></div>';
+    if(kind==="pos")return '<div><small>'+nm+'</small><select class="t" data-text="'+path+'">'+["가운데","위","아래","왼쪽","왼쪽 위","왼쪽 아래","오른쪽","오른쪽 위","오른쪽 아래"].map(o=>'<option'+((v||"가운데")===o?" selected":"")+'>'+o+'</option>').join("")+'</select></div>';
     return '<div><small>'+nm+'</small><input class="t" '+(kind==="num"?'type="number" step="1000" data-num':"data-text")+'="'+path+'" value="'+esc(v??"")+'"></div>';
   }).join("")+'<div class="ops" style="padding-top:20px"><button class="op" data-mv="'+p+'" data-i="'+i+'" data-d="-1"'+(i?"":" disabled")+' title="위로">↑</button><button class="op" data-mv="'+p+'" data-i="'+i+'" data-d="1"'+(i<list.length-1?"":" disabled")+' title="아래로">↓</button><button class="op del" data-del="'+p+'" data-i="'+i+'" title="삭제">✕</button></div></div>').join("")+(addLabel?'<button class="btn line sm" data-add="'+p+'" data-tpl=\''+esc(JSON.stringify(opts.tpl??""))+'\'>+ '+addLabel+'</button>':"");
 }
@@ -154,7 +156,7 @@ function drawPanel(){
     h+='<div class="slotgrid">'+g+"</div>";
   }
   if(tab==="guide"){h+=lines("guide","안내사항",HL)+lines("guideReject","거절 사유 (맨 아래 | 목록)","")}
-  if(tab==="partners"){h+='<p class="help">썸네일은 그림 주소를 넣으면 돼요. 아트머그 상품 사진에서 <b>오른쪽 클릭 → 이미지 주소 복사</b>로 가져올 수 있어요.</p>'+rows("partners",[["img","","img","84px"],["name","이름","text","1fr"],["field","분야","text","90px"],["benefit","할인 내용","text","2fr"]],"",{})+'<div style="height:6px"></div>'+rows2links()+'<button class="btn line sm" data-add="partners" data-tpl=\''+esc(JSON.stringify({name:"",field:"일러스트",benefit:"",link:"https://artmug.kr/index.php?channel=view&uid=",img:""}))+'\'>+ 협업 작가 추가</button>'}
+  if(tab==="partners"){h+='<p class="help">그림에 글자가 있어 잘리면 <b>확대</b>(예: 1.4)와 <b>확대 기준</b>(예: 왼쪽 위)으로 보이는 부분을 고를 수 있어요. 썸네일은 그림 주소를 넣으면 돼요. 아트머그 상품 사진에서 <b>오른쪽 클릭 → 이미지 주소 복사</b>로 가져올 수 있어요.</p>'+rows("partners",[["img","","img","84px"],["name","이름","text","1fr"],["field","분야","text","80px"],["benefit","할인 내용","text","2fr"],["zoom","확대","zoom","70px"],["pos","확대 기준","pos","100px"]],"",{})+'<div style="height:6px"></div>'+rows2links()+'<button class="btn line sm" data-add="partners" data-tpl=\''+esc(JSON.stringify({name:"",field:"일러스트",benefit:"",link:"https://artmug.kr/index.php?channel=view&uid=",img:""}))+'\'>+ 협업 작가 추가</button>'}
   if(tab==="portfolio"){
     h+='<p class="help">위에서부터 순서대로 보여요 (맨 위가 첫 화면). 새 쇼케이스 영상은 유튜브 주소를 붙여 넣으면 <b>맨 위에</b> 들어가요.</p>';
     h+='<div style="display:flex;gap:8px;margin-bottom:14px"><input class="t" id="ytIn" placeholder="유튜브 영상 주소 (예: https://youtu.be/...)"><input class="t" id="ytTitle" placeholder="제목 (예: Panda)" style="max-width:180px"><button class="btn sm" data-ytadd="1" style="white-space:nowrap">맨 위에 추가</button></div>';
@@ -180,6 +182,7 @@ function rows2links(){return '<div class="fld"><label>작가님 페이지 주소
 $("tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;drawPanel()}};
 $("panel").addEventListener("input",e=>{const t=e.target;
   if(t.dataset.text!=null)set(t.dataset.text,t.value);
+  if(t.dataset.float!=null)set(t.dataset.float,Math.min(3,Math.max(1,+t.value||1)));
   if(t.dataset.num!=null)set(t.dataset.num,Math.max(0,Math.round(+t.value||0)));
   if(t.dataset.lines!=null)set(t.dataset.lines,t.value.split("\n").map(s=>s.trim()).filter(Boolean));
   if(t.dataset.chk!=null)set(t.dataset.chk,t.checked);

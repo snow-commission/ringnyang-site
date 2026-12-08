@@ -63,7 +63,7 @@ section:first-child{margin-top:0}
 .pcard .ear.l{left:22%}.pcard .ear.r{right:22%}
 .pcard .box{flex:1;display:flex;flex-direction:column;position:relative;border:6px solid #f7b9bf;border-bottom-color:var(--rose);border-radius:34px;background:#fff;overflow:hidden;box-shadow:0 6px 16px rgba(161,123,123,.12)}
 .pcard .thumb{aspect-ratio:4/3;background:var(--pink-l) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font:400 22px var(--title);color:var(--rose)}
-.pcard .thumb{position:relative}.pcard .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pcard .thumb{position:relative;overflow:hidden}.pcard .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pcard .info{flex:1;padding:12px 12px 14px;text-align:center;background:linear-gradient(#fff,#fff6f6)}
 .pcard .field{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--pink);border-radius:999px;padding:1px 10px;margin-bottom:4px}
 .pcard h3{margin:0;font:400 23px/1.25 var(--title);color:var(--rose-d)}
@@ -366,8 +366,9 @@ function render(c){
   $("guideList").innerHTML=(c.guide||[]).map(l=>"<p>"+rich(l)+"</p>").join("")+((c.guideReject||[]).length?'<div class="reject">'+c.guideReject.map(l=>"<p>"+rich(l)+"</p>").join("")+"</div>":"");
 
   // 협업 작가
+  const POS={"가운데":"50% 50%","위":"50% 0%","아래":"50% 100%","왼쪽":"0% 50%","왼쪽 위":"0% 0%","왼쪽 아래":"0% 100%","오른쪽":"100% 50%","오른쪽 위":"100% 0%","오른쪽 아래":"100% 100%"};
   const EAR='<svg class="ear %" viewBox="0 0 52 34"><path d="M4 34 L16 4 Q20 -2 26 4 L48 34 Z" fill="#f7b9bf"/></svg>';
-  $("partnerList").innerHTML=(c.partners||[]).map(p=>'<a class="pcard" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+EAR.replace("%","l")+EAR.replace("%","r")+'<div class="box"><div class="thumb">'+(p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.name)+' 작가님" loading="lazy" onerror="this.remove()">':"")+'<span>'+esc(p.name)+'</span></div><div class="info">'+(p.field?'<span class="field">'+esc(p.field)+"</span>":"")+"<h3>"+esc(p.name)+" 작가님</h3><p>"+esc(p.benefit)+"</p></div></div></a>").join("");
+  $("partnerList").innerHTML=(c.partners||[]).map(p=>'<a class="pcard" href="'+esc(p.link)+'" target="_blank" rel="noopener">'+EAR.replace("%","l")+EAR.replace("%","r")+'<div class="box"><div class="thumb">'+(p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.name)+' 작가님" loading="lazy" onerror="this.remove()"'+(p.zoom>1?' style="transform:scale('+(+p.zoom)+');transform-origin:'+esc(POS[p.pos]||"50% 50%")+'"':"")+'>':"")+'<span>'+esc(p.name)+'</span></div><div class="info">'+(p.field?'<span class="field">'+esc(p.field)+"</span>":"")+"<h3>"+esc(p.name)+" 작가님</h3><p>"+esc(p.benefit)+"</p></div></div></a>").join("");
 
   // 포트폴리오
   renderPortfolio(c.portfolio||[]);
