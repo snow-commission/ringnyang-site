@@ -77,11 +77,26 @@ section:first-child{margin-top:0}
 .pf-track{display:flex;height:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .pf-track figure{flex:0 0 100%;margin:0;height:100%;display:flex;align-items:center;justify-content:center}
 .pf-track img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pf-box{position:relative}
+.pf-stage.wide{aspect-ratio:16/9;background:#2b2424}
+.pf-track figure.yt{position:relative}
+.yt-cover{position:absolute;inset:0;border:0;padding:0;background:#2b2424;cursor:pointer}
+.yt-cover img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.yt-play{position:absolute;left:50%;top:50%;width:78px;height:55px;transform:translate(-50%,-50%);transition:transform .2s;filter:drop-shadow(0 4px 12px rgba(0,0,0,.3))}
+.yt-cover:hover .yt-play{transform:translate(-50%,-50%) scale(1.08)}
+.yt-play svg{width:100%;height:100%;display:block}
+.pf-track iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pf-cap{display:flex;justify-content:center;align-items:baseline;gap:10px;margin-top:16px;min-height:28px}
+.pf-cap b{font:400 22px var(--title);color:var(--rose-d)}
+.pf-cap span{font-size:14px;font-weight:700;color:var(--muted)}
+.pf-more{text-align:center;margin-top:14px}
+.pf-more a{display:inline-block;padding:8px 18px;border-radius:999px;background:#fff;color:var(--rose);font-size:14.5px;font-weight:800;box-shadow:inset 0 0 0 1.5px #ecd0d0;transition:background .15s}
+.pf-more a:hover{background:var(--pink-xl)}
 .pf-btn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:var(--rose);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(143,108,108,.3);z-index:2;transition:background .2s}
 .pf-btn:hover{background:var(--rose-d)}
 .pf-btn svg{width:22px;height:22px}
 .pf-btn.prev{left:-26px}.pf-btn.next{right:-26px}
-.pf-count{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:18px}
+.pf-count{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px}
 .pf-count button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#ecd2d2;transition:all .2s}
 .pf-count button.on{width:28px;border-radius:6px;background:var(--rose)}
 .empty{padding:60px 20px;text-align:center;color:var(--muted)}
@@ -143,6 +158,7 @@ section:first-child{margin-top:0}
 .qty button{width:32px;height:32px;border:0;background:#fff;color:var(--rose);font-size:19px;font-weight:700;line-height:1}
 .qty button:hover{background:var(--pink-l)}
 .qty output{width:30px;text-align:center;font-weight:800;color:var(--ink);font-size:15px}
+.orow.soon .nm{color:var(--muted)}.soon-tag{display:inline-block;padding:3px 12px;border-radius:999px;background:#f1e6e6;color:var(--muted);font-size:13px;font-weight:800}
 .orow.on{background:linear-gradient(90deg,var(--pink-xl),#fff)}
 .orow.on .qty{border-color:var(--rose)}
 select{font:inherit;font-size:15.5px;width:100%;padding:11px 14px;border:2px solid #f3d6d6;border-radius:14px;background:#fff;color:var(--ink);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a17b7b' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
@@ -376,16 +392,23 @@ function render(c){
   renderEstimate(c.estimate||{});
   renderForm(c.form||[]);
   dispatchEvent(new Event("content-ready"));
+  if(!render.done&&location.hash.length>1){const t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t){const go=()=>t.scrollIntoView();setTimeout(go,60);setTimeout(go,700);addEventListener("load",go,{once:true})}}render.done=true;
 }
 
 // ===== 포트폴리오 슬라이드 =====
 let pfI=0,pfN=0;
 function renderPortfolio(list){
   pfN=list.length;pfI=0;
-  if(!pfN){$("pfViewer").innerHTML='<div class="pf-stage"><div class="empty">포트폴리오 이미지를 준비하고 있어요</div></div>';return}
+  if(!pfN){$("pfViewer").innerHTML='<div class="pf-stage"><div class="empty">포트폴리오를 준비하고 있어요</div></div>';return}
   const arrow=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="'+(d<0?"M15 5l-7 7 7 7":"M9 5l7 7-7 7")+'"/></svg>';
-  $("pfViewer").innerHTML='<div class="pf-stage" id="pfStage"><div class="pf-track" id="pfTrack">'+list.map((s,i)=>'<figure><img src="'+esc(typeof s==="string"?s:s.src)+'" alt="포트폴리오 '+(i+1)+'" '+(i?'loading="lazy"':"")+'></figure>').join("")+'</div></div>'+(pfN>1?'<button class="pf-btn prev" aria-label="이전">'+arrow(-1)+'</button><button class="pf-btn next" aria-label="다음">'+arrow(1)+'</button><div class="pf-count">'+list.map((_,i)=>'<button aria-label="'+(i+1)+'번째"></button>').join("")+"</div>":"");
-  const go=i=>{pfI=(i+pfN)%pfN;$("pfTrack").style.transform="translateX("+(-100*pfI)+"%)";document.querySelectorAll(".pf-count button").forEach((b,j)=>b.classList.toggle("on",j===pfI))};
+  const items=list.map(s=>typeof s==="string"?{src:s}:s);
+  const isYt=items.some(x=>x.yt);
+  const slide=(x,i)=>x.yt?'<figure class="yt" data-yt="'+esc(x.yt)+'"><button class="yt-cover" aria-label="'+esc(x.title||"영상")+' 재생"><img src="https://i.ytimg.com/vi/'+esc(x.yt)+'/maxresdefault.jpg" alt="'+esc(x.title||"")+'" '+(i?'loading="lazy"':"")+' onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+esc(x.yt)+'/hqdefault.jpg\'"><span class="yt-play"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#a17b7b"/><path d="M27 34V14l18 10z" fill="#fff"/></svg></span></button></figure>':'<figure><img src="'+esc(x.src)+'" alt="포트폴리오 '+(i+1)+'" '+(i?'loading="lazy"':"")+'></figure>';
+  const ch=(C&&C.portfolioChannel)||"";
+  $("pfViewer").innerHTML='<div class="pf-box"><div class="pf-stage'+(isYt?" wide":"")+'" id="pfStage"><div class="pf-track" id="pfTrack">'+items.map(slide).join("")+'</div></div>'+(pfN>1?'<button class="pf-btn prev" aria-label="이전">'+arrow(-1)+'</button><button class="pf-btn next" aria-label="다음">'+arrow(1)+'</button>':"")+'</div><div class="pf-cap" id="pfCap"></div>'+(pfN>1?'<div class="pf-count">'+items.map((_,i)=>'<button aria-label="'+(i+1)+'번째"></button>').join("")+"</div>":"")+(ch?'<div class="pf-more"><a href="'+esc(ch)+'" target="_blank" rel="noopener">유튜브 채널에서 더 보기 ↗</a></div>':"");
+  const stop=()=>document.querySelectorAll("#pfTrack figure.yt iframe").forEach(f=>{const fig=f.closest("figure");f.remove();fig.querySelector(".yt-cover").hidden=false});
+  const go=i=>{stop();pfI=(i+pfN)%pfN;$("pfTrack").style.transform="translateX("+(-100*pfI)+"%)";document.querySelectorAll(".pf-count button").forEach((b,j)=>b.classList.toggle("on",j===pfI));const x=items[pfI];$("pfCap").innerHTML=x.title?'<b>'+esc(x.title)+'</b><span>'+(pfI+1)+" / "+pfN+"</span>":(pfN>1?"<span>"+(pfI+1)+" / "+pfN+"</span>":"")};
+  $("pfTrack").onclick=e=>{const b=e.target.closest(".yt-cover");if(!b)return;const fig=b.closest("figure");b.hidden=true;fig.insertAdjacentHTML("beforeend",'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(fig.dataset.yt)+'?autoplay=1&rel=0&playsinline=1" title="쇼케이스 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>')};
   if(pfN>1){
     document.querySelector(".pf-btn.prev").onclick=()=>go(pfI-1);
     document.querySelector(".pf-btn.next").onclick=()=>go(pfI+1);
@@ -410,9 +433,9 @@ function watchVideos(){
 // ===== 견적표 =====
 const qty={};let baseI=0;
 function renderEstimate(e){
-  $("typeList").innerHTML=(e.base||[]).map((b,i)=>'<label class="type"><input type="radio" name="base" value="'+i+'"'+(i===baseI?" checked":"")+'><b>'+esc(b.name)+(b.tag?"<small>"+esc(b.tag)+"</small>":"")+"</b><span>"+won(b.price)+"</span></label>").join("");
+  $("typeList").innerHTML=(e.base||[]).map((b,i)=>'<label class="type"><input type="radio" name="base" value="'+i+'"'+(i===baseI?" checked":"")+'><b>'+esc(b.name)+(b.tag?"<small>"+esc(b.tag)+"</small>":"")+"</b><span>"+won(b.price)+(b.from?"~":"")+"</span></label>").join("");
   $("typeList").onchange=ev=>{baseI=+ev.target.value;calc()};
-  $("groupList").innerHTML=(e.groups||[]).map((g,gi)=>'<div class="est-group"><h4>'+esc(g.title)+"</h4>"+(g.items||[]).map((it,ii)=>{const k=gi+"-"+ii;return '<div class="orow" data-k="'+k+'"><div class="nm">'+esc(it.name)+(it.note?"<small>"+esc(it.note)+"</small>":"")+'</div><div class="pr">'+won(it.price)+(it.unit?"<small>"+esc(it.unit)+"</small>":"")+'</div><div class="qty"><button type="button" data-d="-1" aria-label="빼기">−</button><output>'+(qty[k]||0)+'</output><button type="button" data-d="1" aria-label="더하기">+</button></div></div>'}).join("")+"</div>").join("");
+  $("groupList").innerHTML=(e.groups||[]).map((g,gi)=>'<div class="est-group"><h4>'+esc(g.title)+"</h4>"+(g.items||[]).map((it,ii)=>{const k=gi+"-"+ii;if(it.soon)return '<div class="orow soon"><div class="nm">'+esc(it.name)+(it.note?"<small>"+esc(it.note)+"</small>":"")+'</div><div class="pr"><span class="soon-tag">준비 중</span></div></div>';return '<div class="orow" data-k="'+k+'"><div class="nm">'+esc(it.name)+(it.note?"<small>"+esc(it.note)+"</small>":"")+'</div><div class="pr">'+won(it.price)+(it.unit?"<small>"+esc(it.unit)+"</small>":"")+'</div><div class="qty"><button type="button" data-d="-1" aria-label="빼기">−</button><output>'+(qty[k]||0)+'</output><button type="button" data-d="1" aria-label="더하기">+</button></div></div>'}).join("")+"</div>").join("");
   $("groupList").onclick=ev=>{const b=ev.target.closest("button[data-d]");if(!b)return;const k=b.closest(".orow").dataset.k;qty[k]=Math.max(0,Math.min(99,(qty[k]||0)+ +b.dataset.d));calc()};
   $("partnerSel").innerHTML='<option value="">선택 안 함</option>'+(C.partners||[]).map((p,i)=>'<option value="'+i+'">'+esc(p.name)+" 작가님 · "+esc(p.benefit)+"</option>").join("");
   $("partnerSel").onchange=calc;
@@ -420,13 +443,13 @@ function renderEstimate(e){
 }
 function picked(){
   const e=C.estimate||{},out=[];const b=(e.base||[])[baseI];
-  if(b)out.push({name:"기본 리깅 - "+b.name,price:b.price,n:1});
-  (e.groups||[]).forEach((g,gi)=>(g.items||[]).forEach((it,ii)=>{const n=qty[gi+"-"+ii]||0;if(n)out.push({name:it.name,price:it.price*n,n,unit:it.unit})}));
+  if(b)out.push({name:"기본 리깅 - "+b.name,price:b.price,n:1,from:!!b.from});
+  (e.groups||[]).forEach((g,gi)=>(g.items||[]).forEach((it,ii)=>{if(it.soon)return;const n=qty[gi+"-"+ii]||0;if(n)out.push({name:it.name,price:it.price*n,n,unit:it.unit})}));
   return out;
 }
 function calc(){
-  document.querySelectorAll(".orow").forEach(r=>{const n=qty[r.dataset.k]||0;r.querySelector("output").textContent=n;r.classList.toggle("on",n>0)});
-  const sum=picked().reduce((a,x)=>a+x.price,0);$("total").textContent=won(sum);
+  document.querySelectorAll(".orow[data-k]").forEach(r=>{const n=qty[r.dataset.k]||0;r.querySelector("output").textContent=n;r.classList.toggle("on",n>0)});
+  const pk=picked(),sum=pk.reduce((a,x)=>a+x.price,0);$("total").textContent=won(sum)+(pk.some(x=>x.from)?"~":"");
   const p=(C.partners||[])[$("partnerSel").value];
   $("totalNote").textContent=(p?"협업 할인("+p.name+" 작가님)은 견적 확인 후 적용돼요. ":"")+((C.estimate||{}).note||"");
   const t=$("autoType"),o=$("autoOpt");
@@ -450,9 +473,9 @@ function renderForm(f){
 function buildText(){
   const e=C.estimate||{},l=picked(),sum=l.reduce((a,x)=>a+x.price,0),p=(C.partners||[])[$("partnerSel").value];
   const t=["[링냥 리깅 신청서]","","■ 예상 견적"];
-  l.forEach(x=>t.push("- "+x.name+(x.n>1?" ×"+x.n:"")+" : "+won(x.price)));
+  l.forEach(x=>t.push("- "+x.name+(x.n>1?" ×"+x.n:"")+" : "+won(x.price)+(x.from?"~":"")));
   if(p)t.push("- 협업 작가 : "+p.name+" 작가님 ("+p.benefit+")");
-  t.push("예상 금액 : "+won(sum)+(p?" (협업 할인 전)":""),"","■ 신청서");
+  t.push("예상 금액 : "+won(sum)+(l.some(x=>x.from)?"~":"")+(p?" (협업 할인 전)":""),"","■ 신청서");
   let no=1;(C.form||[]).forEach((q,i)=>{
     if(i===1){const b=(e.base||[])[baseI];t.push((no++)+". 타입 : "+(b?b.name:""))}
     let v=$("f"+i).value.trim();

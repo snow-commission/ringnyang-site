@@ -12,7 +12,10 @@
   },
   "slots": {
     "months": 5,
-    "kinds": ["LD", "SD"],
+    "kinds": [
+      "LD",
+      "SD"
+    ],
     "booked": []
   },
   "guide": [
@@ -31,45 +34,198 @@
     "핸드 트래킹 작업은 [[받지 않고 있습니다.]]",
     "아래 사유에 해당할 경우 [[작업이 거절될 수]] 있습니다."
   ],
-  "guideReject": ["AI 일러스트", "작업이 불가능할 정도의 파츠 미흡", "논란 요소"],
+  "guideReject": [
+    "AI 일러스트",
+    "작업이 불가능할 정도의 파츠 미흡",
+    "논란 요소"
+  ],
   "partners": [
-    { "name": "DDN", "field": "디자인", "benefit": "협업패키지 10% 할인 + 일부 디자인 2% 추가 할인", "link": "https://artmug.kr/index.php?channel=view&uid=40290", "img": "https://artmugfile2.cafe24.com/image/goods_img1/4/40290.jpg" },
-    { "name": "Chavi", "field": "일러스트", "benefit": "표정 3개 무료", "link": "https://artmug.kr/index.php?channel=view&uid=57144", "img": "https://artmugfile2.cafe24.com/image/goods_img1/5/57144.jpg" },
-    { "name": "양초", "field": "일러스트", "benefit": "일러스트 10만원 할인", "link": "https://artmug.kr/index.php?channel=view&uid=47209", "img": "https://artmugfile2.cafe24.com/image/goods_img1/4/47209.jpg" },
-    { "name": "마코", "field": "일러스트", "benefit": "일러스트 5만원 할인 또는 러프 1개 추가 또는 표정 3종 추가", "link": "https://artmug.kr/index.php?channel=view&uid=58381", "img": "https://artmugfile2.cafe24.com/image/goods_img1/5/58380.jpg" },
-    { "name": "에리아", "field": "일러스트", "benefit": "총 견적의 5% 할인", "link": "https://artmug.kr/index.php?channel=view&uid=52886", "img": "https://artmugfile2.cafe24.com/image/goods_img1/5/52886.jpg" },
-    { "name": "토시", "field": "일러스트", "benefit": "일러스트 10만원 할인", "link": "https://artmug.kr/index.php?channel=view&uid=53280", "img": "https://artmugfile2.cafe24.com/image/goods_img1/5/53280.jpg" }
+    {
+      "name": "DDN",
+      "field": "디자인",
+      "benefit": "협업패키지 10% 할인 + 일부 디자인 2% 추가 할인",
+      "link": "https://artmug.kr/index.php?channel=view&uid=40290",
+      "img": "https://artmugfile2.cafe24.com/image/goods_img1/4/40290.jpg"
+    },
+    {
+      "name": "Chavi",
+      "field": "일러스트",
+      "benefit": "표정 3개 무료",
+      "link": "https://artmug.kr/index.php?channel=view&uid=57144",
+      "img": "https://artmugfile2.cafe24.com/image/goods_img1/5/57144.jpg"
+    },
+    {
+      "name": "양초",
+      "field": "일러스트",
+      "benefit": "일러스트 10만원 할인",
+      "link": "https://artmug.kr/index.php?channel=view&uid=47209",
+      "img": "https://artmugfile2.cafe24.com/image/goods_img1/4/47209.jpg"
+    },
+    {
+      "name": "마코",
+      "field": "일러스트",
+      "benefit": "일러스트 5만원 할인 또는 러프 1개 추가 또는 표정 3종 추가",
+      "link": "https://artmug.kr/index.php?channel=view&uid=58381",
+      "img": "https://artmugfile2.cafe24.com/image/goods_img1/5/58380.jpg"
+    },
+    {
+      "name": "에리아",
+      "field": "일러스트",
+      "benefit": "총 견적의 5% 할인",
+      "link": "https://artmug.kr/index.php?channel=view&uid=52886",
+      "img": "https://artmugfile2.cafe24.com/image/goods_img1/5/52886.jpg"
+    },
+    {
+      "name": "토시",
+      "field": "일러스트",
+      "benefit": "일러스트 10만원 할인",
+      "link": "https://artmug.kr/index.php?channel=view&uid=53280",
+      "img": "https://artmugfile2.cafe24.com/image/goods_img1/5/53280.jpg"
+    }
   ],
   "portfolio": [
-    "https://artmugfile2.cafe24.com/image/goods_img1/5/57818.jpg",
-    "https://artmugfile2.cafe24.com/image/goods_img1/5/57818B.jpg",
-    "https://artmugfile2.cafe24.com/image/goods_img1/5/57818C.jpg"
+    {
+      "yt": "nVtaGLp2ruA",
+      "title": "Panda"
+    },
+    {
+      "yt": "S3EX3qfwdns",
+      "title": "마윤희"
+    },
+    {
+      "yt": "fSL6mjn82d8",
+      "title": "Blue Neko"
+    },
+    {
+      "yt": "cUWomZP1D2A",
+      "title": "소루미"
+    },
+    {
+      "yt": "I1rOZDFrxrw",
+      "title": "chibi"
+    },
+    {
+      "yt": "C5fLE0e4qv0",
+      "title": "white"
+    },
+    {
+      "yt": "G-0gUAQi1nM",
+      "title": "Ria"
+    }
   ],
   "showcase": [
-    { "label": "얼굴 X", "src": "assets/video/face-x.mp4" },
-    { "label": "얼굴 Y", "src": "assets/video/face-y.mp4" },
-    { "label": "얼굴 Z", "src": "assets/video/face-z.mp4" },
-    { "label": "몸 X", "src": "assets/video/body-x.mp4" },
-    { "label": "몸 Y", "src": "assets/video/body-y.mp4" },
-    { "label": "몸 Z", "src": "assets/video/body-z.mp4" },
-    { "label": "눈 깜박임", "src": "assets/video/blink.mp4" },
-    { "label": "윙크", "src": "assets/video/wink.mp4" },
-    { "label": "눈물", "src": "assets/video/tear.mp4" },
-    { "label": "혀", "src": "assets/video/tongue.mp4" },
-    { "label": "귀", "src": "assets/video/ear.mp4" },
-    { "label": "꼬리", "src": "assets/video/tail.mp4" },
-    { "label": "날개", "src": "assets/video/wing.mp4" },
-    { "label": "브로치", "src": "assets/video/brooch.mp4" },
-    { "label": "SD", "src": "assets/video/sd.mp4" }
+    {
+      "label": "얼굴 X",
+      "src": "assets/video/face-x.mp4"
+    },
+    {
+      "label": "얼굴 Y",
+      "src": "assets/video/face-y.mp4"
+    },
+    {
+      "label": "얼굴 Z",
+      "src": "assets/video/face-z.mp4"
+    },
+    {
+      "label": "몸 X",
+      "src": "assets/video/body-x.mp4"
+    },
+    {
+      "label": "몸 Y",
+      "src": "assets/video/body-y.mp4"
+    },
+    {
+      "label": "몸 Z",
+      "src": "assets/video/body-z.mp4"
+    },
+    {
+      "label": "눈 깜박임",
+      "src": "assets/video/blink.mp4"
+    },
+    {
+      "label": "윙크",
+      "src": "assets/video/wink.mp4"
+    },
+    {
+      "label": "눈물",
+      "src": "assets/video/tear.mp4"
+    },
+    {
+      "label": "혀",
+      "src": "assets/video/tongue.mp4"
+    },
+    {
+      "label": "귀",
+      "src": "assets/video/ear.mp4"
+    },
+    {
+      "label": "꼬리",
+      "src": "assets/video/tail.mp4"
+    },
+    {
+      "label": "날개",
+      "src": "assets/video/wing.mp4"
+    },
+    {
+      "label": "브로치",
+      "src": "assets/video/brooch.mp4"
+    },
+    {
+      "label": "SD",
+      "src": "assets/video/sd.mp4"
+    }
   ],
   "provide": {
     "basic": [
-      { "title": "프리미엄", "items": ["얼굴 각도 XYZ / 몸 각도 XYZ", "눈썹 위 아래 + 변형 + 각도", "눈 깜박임 / 미소 / 놀란 눈 / 눈동자 XY", "단순 얼굴 표정 3종 (파츠 필요)", "입 15 종 이상 + 턱 연동", "세세한 물리연산", "가슴 모핑 / 골반 움직임", "호흡"] },
-      { "title": "베이직", "items": ["얼굴 각도 XZ / 몸 각도 XZ", "눈썹 위 아래 + 변형 + 각도", "눈 깜박임 / 미소 / 놀란 눈 / 눈동자 XY", "입 9 종 이상 + 턱 연동", "간단한 물리연산", "가슴 모핑 / 골반 움직임", "호흡"] }
+      {
+        "title": "프리미엄",
+        "items": [
+          "얼굴 각도 XYZ / 몸 각도 XYZ",
+          "눈썹 위 아래 + 변형 + 각도",
+          "눈 깜박임 / 미소 / 놀란 눈 / 눈동자 XY",
+          "단순 얼굴 표정 3종 (파츠 필요)",
+          "입 15 종 이상 + 턱 연동",
+          "세세한 물리연산",
+          "가슴 모핑 / 골반 움직임",
+          "호흡"
+        ]
+      },
+      {
+        "title": "베이직",
+        "items": [
+          "얼굴 각도 XZ / 몸 각도 XZ",
+          "눈썹 위 아래 + 변형 + 각도",
+          "눈 깜박임 / 미소 / 놀란 눈 / 눈동자 XY",
+          "입 9 종 이상 + 턱 연동",
+          "간단한 물리연산",
+          "가슴 모핑 / 골반 움직임",
+          "호흡"
+        ]
+      }
     ],
-    "options": ["토글 ON/OFF", "애니메이션 토글 ON/OFF", "귀 / 꼬리 / 날개 등", "포즈 추가", "헤어 / 의상 ON/OFF", "헤어 / 의상 추가", "팬 캐릭터 추가", "SD 변신", "가치코이 (앞으로 숙이기)", "비대칭 포즈", "기타 문의"]
+    "options": [
+      "토글 ON/OFF",
+      "애니메이션 토글 ON/OFF",
+      "귀 / 꼬리 / 날개 등",
+      "포즈 추가",
+      "헤어 / 의상 ON/OFF",
+      "헤어 / 의상 추가",
+      "팬 캐릭터 추가",
+      "SD 변신",
+      "가치코이 (앞으로 숙이기)",
+      "비대칭 포즈",
+      "기타 문의"
+    ]
   },
-  "steps": ["문의", "결제", "얼굴작업", "1차수정", "몸 작업", "2차수정", "완성"],
+  "steps": [
+    "문의",
+    "결제",
+    "얼굴작업",
+    "1차수정",
+    "몸 작업",
+    "2차수정",
+    "완성"
+  ],
   "stepNote": [
     "작업 기간은 결제 일로부터 파츠 수에 따라 [[최소 3주에서 최대 8주]] 입니다.",
     "작업 일정은 파츠 수, 추가 옵션, 기존 작업 일정, 연락 지연 등의 이유로 변동 될 수 있습니다.",
@@ -87,39 +243,131 @@
   ],
   "estimate": {
     "base": [
-      { "name": "LD 전신", "tag": "할인 이벤트", "price": 500000 },
-      { "name": "LD 반신", "price": 500000 },
-      { "name": "SD / 마스코트", "price": 200000 }
+      {
+        "name": "LD 전신",
+        "tag": "선착순 할인 이벤트",
+        "price": 500000,
+        "from": true
+      },
+      {
+        "name": "LD 반신",
+        "price": 500000,
+        "from": true
+      },
+      {
+        "name": "SD 전신",
+        "price": 200000,
+        "from": true
+      }
     ],
     "groups": [
-      { "title": "iOS 트래킹", "items": [
-        { "name": "VBridger", "note": "볼 빵빵, 입 좌우 포함 / 혀 미포함", "price": 150000 },
-        { "name": "볼 빵빵", "price": 50000 },
-        { "name": "입 좌우", "price": 50000 },
-        { "name": "혀", "price": 80000 }
-      ] },
-      { "title": "추가 옵션", "items": [
-        { "name": "표정 토글", "unit": "개당", "price": 10000 },
-        { "name": "애니메이션 토글", "unit": "개당", "price": 30000 },
-        { "name": "손 - 한 손", "price": 40000 },
-        { "name": "손 - 양 손", "price": 80000 },
-        { "name": "헤어 추가", "price": 150000 },
-        { "name": "의상 추가", "price": 150000 },
-        { "name": "SD 변신", "price": 300000 },
-        { "name": "비대칭 포즈", "price": 50000 },
-        { "name": "귀 / 꼬리 / 날개 / 잡화 등", "unit": "개당", "price": 50000 },
-        { "name": "파츠 추가금", "note": "600개부터", "unit": "10개당", "price": 10000 },
-        { "name": "3회 이상 수정 추가금", "unit": "회당", "price": 20000 }
-      ] }
+      {
+        "title": "iOS 트래킹",
+        "items": [
+          {
+            "name": "VBridger",
+            "note": "볼 빵빵, 입 좌우 포함",
+            "price": 150000
+          },
+          {
+            "name": "iOS 볼 빵빵",
+            "price": 50000
+          },
+          {
+            "name": "iOS 입 좌우",
+            "price": 50000
+          },
+          {
+            "name": "iOS 혀",
+            "price": 80000
+          }
+        ]
+      },
+      {
+        "title": "추가 옵션",
+        "items": [
+          {
+            "name": "표정",
+            "unit": "개당",
+            "price": 10000
+          },
+          {
+            "name": "애니메이션 표정",
+            "unit": "개당",
+            "price": 30000
+          },
+          {
+            "name": "한 손",
+            "price": 40000
+          },
+          {
+            "name": "양 손",
+            "price": 80000
+          },
+          {
+            "name": "헤어 추가",
+            "price": 150000
+          },
+          {
+            "name": "의상 추가",
+            "price": 200000
+          },
+          {
+            "name": "SD 변신",
+            "price": 200000
+          },
+          {
+            "name": "가까이 다가오기",
+            "soon": true,
+            "price": 0
+          },
+          {
+            "name": "비대칭 포즈",
+            "price": 50000
+          },
+          {
+            "name": "귀 / 꼬리 / 날개 / 잡화 등",
+            "price": 50000
+          },
+          {
+            "name": "파츠 추가금",
+            "note": "600개부터",
+            "unit": "10개당",
+            "price": 10000
+          }
+        ]
+      }
     ],
-    "note": "예상 금액이에요. 정확한 견적은 문의 후 안내해 드려요."
+    "note": "기본 가격은 최소 금액이에요. 정확한 견적은 문의 후 안내해 드려요."
   },
   "form": [
-    { "q": "닉네임 또는 활동명", "hint": "X, 유튜브 채널, 치지직, 숲 등 아이디도 적어주세요" },
-    { "q": "트래킹 환경", "hint": "VBridger (페이셜) 사용 여부 (O / X)" },
-    { "q": "작업물 공개 가능 여부", "hint": "바로 공개 또는 원하시는 공개 일자 / 영구 비공개는 추가금" },
-    { "q": "추가 옵션", "hint": "견적표에 없는 옵션이 있으면 적어주세요", "long": true },
-    { "q": "첨부 파일", "hint": "파츠 분할 PSD 파일 (미예약 시 받은 파일은 파기합니다) / 일러 미완성일 경우 러프, 설정표, 삼면도 등 첨부 가능 (견적이 정확하지 않을 수 있어요)", "long": true },
-    { "q": "기타", "hint": "캐릭터 설정이나 원하시는 느낌 등 자유롭게 적어주세요. 완성 후 화면 공유 세팅도 원하시면 말씀해 주세요", "long": true }
-  ]
+    {
+      "q": "닉네임 또는 활동명",
+      "hint": "X, 유튜브 채널, 치지직, 숲 등 아이디도 적어주세요"
+    },
+    {
+      "q": "트래킹 환경",
+      "hint": "VBridger (페이셜) 사용 여부 (O / X)"
+    },
+    {
+      "q": "작업물 공개 가능 여부",
+      "hint": "바로 공개 또는 원하시는 공개 일자 / 영구 비공개는 추가금"
+    },
+    {
+      "q": "추가 옵션",
+      "hint": "견적표에 없는 옵션이 있으면 적어주세요",
+      "long": true
+    },
+    {
+      "q": "첨부 파일",
+      "hint": "파츠 분할 PSD 파일 (미예약 시 받은 파일은 파기합니다) / 일러 미완성일 경우 러프, 설정표, 삼면도 등 첨부 가능 (견적이 정확하지 않을 수 있어요)",
+      "long": true
+    },
+    {
+      "q": "기타",
+      "hint": "캐릭터 설정이나 원하시는 느낌 등 자유롭게 적어주세요. 완성 후 화면 공유 세팅도 원하시면 말씀해 주세요",
+      "long": true
+    }
+  ],
+  "portfolioChannel": "https://www.youtube.com/@rinngyan2_LIVE2D"
 }
