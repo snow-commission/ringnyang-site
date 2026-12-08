@@ -126,14 +126,14 @@
     st.id = 'momon-menu-style';
     st.textContent =
       'a[href^="#momon-"]{transition:background .2s,color .2s,transform .2s!important;cursor:pointer}' +
-      'a[href^="#momon-"]:not([href="#momon-top"]):not([data-momon-active]):hover{background:#fff1f6!important;color:#3d3346!important;transform:translateX(-2px)}' +
-      'a[href="#momon-top"]:hover{color:#3d3346!important}' +
-      'a[href^="#momon-"][data-momon-active]{background:#f28db5!important;color:#ffffff!important}' +
-      '[data-momon-subs]{display:grid!important;gap:3px;max-height:0!important;overflow:hidden!important;opacity:0!important;margin:0 4px!important;padding:0 5px!important;background:#fff1f6!important;border-radius:12px!important;transition:max-height .35s ease,opacity .25s,padding .3s,margin .3s}' +
+      'a[href^="#momon-"]:not([href="#momon-top"]):not([data-momon-active]):hover{background:#fde4e4!important;color:#4b4040!important;transform:translateX(-2px)}' +
+      'a[href="#momon-top"]:hover{color:#4b4040!important}' +
+      'a[href^="#momon-"][data-momon-active]{background:#a17b7b!important;color:#ffffff!important}' +
+      '[data-momon-subs]{display:grid!important;gap:3px;max-height:0!important;overflow:hidden!important;opacity:0!important;margin:0 4px!important;padding:0 5px!important;background:#fde4e4!important;border-radius:12px!important;transition:max-height .35s ease,opacity .25s,padding .3s,margin .3s}' +
       '[data-momon-subs][data-open="1"]{max-height:160px!important;opacity:1!important;padding:5px!important;margin:3px 4px 6px!important}' +
       '[data-momon-subs] a{transform:none!important}' +
-      '[data-momon-subs] a:hover{background:#ffffff!important;color:#d65f8f!important}' +
-      '[data-momon-subs] a[data-momon-sub-on]{background:#ffffff!important;color:#d65f8f!important;box-shadow:0 2px 8px rgba(214,95,143,.18)}' +
+      '[data-momon-subs] a:hover{background:#ffffff!important;color:#8f6c6c!important}' +
+      '[data-momon-subs] a[data-momon-sub-on]{background:#ffffff!important;color:#8f6c6c!important;box-shadow:0 2px 8px rgba(161,123,123,.18)}' +
       '.momon-dock-bottom{top:auto!important;bottom:18px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:auto!important;max-width:calc(100vw - 24px)!important;display:flex!important;align-items:center;gap:2px;padding:6px!important;border-radius:999px!important;white-space:nowrap;overflow-x:auto}' +
       '.momon-dock-bottom>div{display:none!important}' +
       '.momon-dock-bottom a{display:inline-block!important;margin:0!important;padding:8px 14px!important;border-radius:999px!important}' +
