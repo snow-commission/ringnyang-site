@@ -168,6 +168,7 @@ select{font:inherit;font-size:15.5px;width:100%;padding:11px 14px;border:2px sol
 .pchips{display:flex;flex-wrap:wrap;gap:8px}
 .pchips button{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:999px;border:2px solid #f3d6d6;background:#fff;color:var(--ink);font-size:15px;font-weight:700;line-height:1;transition:all .15s}
 .pchips button:hover{border-color:var(--rose)}
+.pchips button:disabled{opacity:.5;cursor:default;border-style:dashed}
 .pchips button.on{background:var(--rose);border-color:var(--rose);color:#fff}
 .pchip-note{margin:10px 2px 0;font-size:14.5px;font-weight:600;color:var(--accent);min-height:0}
 .pchip-note:empty{display:none}
@@ -518,7 +519,7 @@ function calc(){
   document.querySelectorAll("#partnerSel button").forEach(b=>b.classList.toggle("on",+b.dataset.p===partnerI));$("partnerNote").innerHTML=p?"<b>"+esc(p.name)+" 작가님</b> · "+esc(p.benefit):"";
   $("totalNote").textContent=(p?"협업 할인("+p.name+" 작가님)은 견적 확인 후 적용돼요. ":"")+((C.estimate||{}).note||"");
   const t=$("autoType"),o=$("autoOpt");
-  if(t){const b=((C.estimate||{}).base||[])[baseI];t.textContent=b&&!b.soon?b.name:"견적표에서 골라 주세요"}
+  if(t){const B=(C.estimate||{}).base||[];t.innerHTML=B.map((b,i)=>'<button type="button" data-t="'+i+'"'+(b.soon?" disabled":"")+(i===baseI?' class="on"':"")+'>'+esc(b.name)+(b.soon?" (준비 중)":"")+"</button>").join("")}
   if(o){const l=picked().slice(1);o.textContent=l.length?l.map(x=>x.name+(x.n>1?" ×"+x.n:"")).join(", "):"견적표에서 고른 옵션이 여기에 들어가요";o.classList.toggle("empty",!l.length)}
 }
 
@@ -526,11 +527,12 @@ function calc(){
 function renderForm(f){
   const rows=[];let no=1;
   f.forEach((q,i)=>{
-    if(i===1)rows.push('<div class="fq"><label><i>'+(no++)+'</i>타입</label><div class="auto" id="autoType"></div></div>');
+    if(i===1)rows.push('<div class="fq"><label><i>'+(no++)+'</i>타입</label><div class="pchips" id="autoType"></div></div>');
     const isOpt=/추가 옵션/.test(q.q);
     rows.push('<div class="fq"><label for="f'+i+'"><i>'+(no++)+"</i>"+esc(q.q)+"</label>"+(isOpt?'<div class="auto empty" id="autoOpt" style="margin-bottom:8px"></div>':"")+'<textarea id="f'+i+'" rows="1" placeholder="'+esc(q.hint)+'"></textarea>'+"</div>");
   });
   $("formList").innerHTML=rows.join("");
+  $("autoType")&&($("autoType").onclick=ev=>{const b=ev.target.closest("button[data-t]");if(!b||b.disabled)return;baseI=+b.dataset.t;document.querySelectorAll('input[name=base]').forEach((r,i)=>r.checked=i===baseI);calc()});
   try{const saved=JSON.parse(sessionStorage.getItem("ring-form")||"{}");f.forEach((_,i)=>{if(saved[i])$("f"+i).value=saved[i]})}catch(_){}
   $("formList").oninput=e=>{if(e.target.tagName==="TEXTAREA")fit(e.target);try{const v={};f.forEach((_,i)=>v[i]=$("f"+i).value);sessionStorage.setItem("ring-form",JSON.stringify(v))}catch(_){}};
   fitAll();calc();
