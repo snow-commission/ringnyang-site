@@ -425,7 +425,8 @@ function render(c){
 
   // 작업순서 / 사후관리 / 사용범위
   const st=c.steps||[];$("stepList").style.setProperty("--n",st.length);
-  $("stepList").innerHTML=st.map((x,i)=>'<div class="step"><span>'+esc(x)+"</span>"+(i<st.length-1?'<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M13 6l6 6-6 6"/></svg></i>':"")+"</div>").join("");
+  const AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h12M13 6l6 6-6 6"/></svg>';
+  $("stepList").innerHTML=st.map((x,i)=>'<div class="step">'+(i?'<i class="lead" aria-hidden="true" style="display:none">'+AR+'</i>':"")+"<span>"+esc(x)+"</span>"+(i<st.length-1?'<i class="trail" aria-hidden="true">'+AR+'</i>':"")+"</div>").join("");
   requestAnimationFrame(stepArrows);
   $("stepNote").innerHTML=(c.stepNote||[]).map(l=>"<p>"+rich(l)+"</p>").join("");
   $("afterList").innerHTML=(c.aftercare||[]).map(l=>"<p>"+rich(l)+"</p>").join("");
@@ -438,7 +439,8 @@ function render(c){
 }
 
 // 줄이 바뀌는 자리의 화살표는 숨기기
-function stepArrows(){const st=[...document.querySelectorAll("#stepList .step")];st.forEach(x=>{const i=x.querySelector("i");i&&(i.style.display="")});for(let r=0;r<2;r++)st.forEach((x,k)=>{const i=x.querySelector("i"),n=st[k+1];if(i&&n&&i.style.display!=="none"&&n.offsetTop>x.offsetTop+5)i.style.display="none"})}
+function stepArrows(){const st=[...document.querySelectorAll("#stepList .step")];st.forEach(x=>{const t=x.querySelector(".trail"),l=x.querySelector(".lead");t&&(t.style.display="");l&&(l.style.display="none")});
+  for(let r=0;r<3;r++)st.forEach((x,k)=>{const t=x.querySelector(".trail"),n=st[k+1];if(!n)return;const l=n.querySelector(".lead");const wrap=n.offsetTop>x.offsetTop+5;if(wrap&&t&&t.style.display!=="none"){t.style.display="none";l&&(l.style.display="")}})}
 addEventListener("resize",()=>requestAnimationFrame(stepArrows));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>stepArrows());
 // ===== 포트폴리오 슬라이드 =====
