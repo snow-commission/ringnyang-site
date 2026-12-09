@@ -134,6 +134,20 @@ section:first-child{margin-top:0}
 .lines p,.bunny p,.hello p,.pcard p{text-wrap:balance}
 .lines em{font-weight:700}
 
+.utable-wrap{max-width:760px;margin:0 auto}
+.utable{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1.5px #f3d6d6,0 8px 24px rgba(244,150,150,.16)}
+.utable th{height:56px;padding:0 12px;font-size:17px;font-weight:800;color:#fff;vertical-align:middle}
+.utable th span{display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1}
+.utable th.ok{background:var(--pink);color:var(--ink)}
+.utable th.no{background:var(--rose)}
+.utable td{height:52px;padding:0 12px;text-align:center;vertical-align:middle;font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.35;border-top:1.5px dashed #f1dcdc}
+.utable td+td,.utable th+th{border-left:1.5px solid #f3e0e0}
+.utable tbody tr:first-child td{border-top:0}
+.utable tbody tr:nth-child(even) td{background:#fffafa}
+.mk{display:inline-block;flex:none;width:20px;height:20px;position:relative}
+.mk.o{border:3.5px solid currentColor;border-radius:50%;box-sizing:border-box}
+.mk.x::before,.mk.x::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:3.5px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(45deg)}
+.mk.x::after{transform:translate(-50%,-50%) rotate(-45deg)}
 /* 견적 & 신청서 */
 .apply{max-width:900px;margin:0 auto}
 .card{background:#fff;border-radius:26px;padding:30px 34px;box-shadow:0 0 0 1px #f6dede,0 8px 26px rgba(244,150,150,.16)}
@@ -267,6 +281,7 @@ html[data-embed] .quick{display:none}
   .card{padding:24px 18px;border-radius:22px}
   .total strong{font-size:25px}
 }
+@media(max-width:560px){.utable th{height:48px;font-size:15.5px}.utable td{height:46px;font-size:15px}.mk{width:17px;height:17px}.mk.x::before,.mk.x::after{width:19px}}
 @media(max-width:560px){.orow{flex-wrap:wrap;gap:6px 10px}.orow .nm{flex-basis:100%}.orow .pr{min-width:0;text-align:left;flex:1}}
 @media(max-width:480px){.btns{flex-direction:column}.btn.reset{flex:1}}
 @media(max-width:400px){.step span{height:34px;padding:0 10px;font-size:13.5px}.step i{width:18px}.step i svg{width:14px;height:14px}}
@@ -316,6 +331,7 @@ html[data-embed] .quick{display:none}
 
   <section id="usage">
     <div class="badge"><span data-badge>사용범위</span></div>
+    <div class="utable-wrap" id="usageTable"></div>
     <div class="lines" id="usageList"></div>
   </section>
 
@@ -440,7 +456,10 @@ function render(c){
   requestAnimationFrame(stepArrows);
   $("stepNote").innerHTML=(c.stepNote||[]).map(l=>"<p>"+rich(l)+"</p>").join("");
   $("afterList").innerHTML=(c.aftercare||[]).map(l=>"<p>"+rich(l)+"</p>").join("");
+  const ut=c.usageTable||{},A=ut.allow||[],Dn=ut.deny||[],un=Math.max(A.length,Dn.length);
+  $("usageTable").innerHTML=un?'<table class="utable"><thead><tr><th class="ok"><span><i class="mk o"></i>사용 가능</span></th><th class="no"><span><i class="mk x"></i>사용 불가</span></th></tr></thead><tbody>'+Array.from({length:un},(_,i)=>"<tr><td>"+rich(A[i]||"")+"</td><td>"+rich(Dn[i]||"")+"</td></tr>").join("")+"</tbody></table>":"";
   $("usageList").innerHTML=(c.usage||[]).map(l=>"<p>"+rich(l)+"</p>").join("");
+  $("usageList").style.display=(c.usage||[]).length?"":"none";
 
   renderEstimate(c.estimate||{});
   renderForm(c.form||[]);
