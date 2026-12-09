@@ -77,6 +77,27 @@ textarea.t{resize:vertical;min-height:90px;line-height:1.65}
 .state{font-weight:800;color:var(--muted)}.state.dirty{color:#d46a6a}
 .bar .sp{flex:1}
 .bar .tk{font-size:13px;color:var(--muted);background:none;border:0;text-decoration:underline}
+/* 마우스를 올리면 반응 */
+button,.tog,.drop,header a,.tk{transition:background .15s,color .15s,border-color .15s,box-shadow .15s,transform .15s}
+.tab:not(.on):hover{background:var(--pink-l);box-shadow:inset 0 0 0 1.5px #e7c9c9;transform:translateY(-1px)}
+.tab.on:hover{background:var(--rose-d)}
+.btn:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(161,123,123,.25)}
+.btn.line:not(:disabled):hover{background:var(--pink-l);box-shadow:inset 0 0 0 1.5px var(--rose),0 4px 12px rgba(161,123,123,.15)}
+.op:not(:disabled):hover{background:var(--pink);color:#fff;transform:translateY(-1px)}
+.op.del:not(:disabled):hover{background:#e06767;color:#fff}
+.op:disabled{cursor:default}
+.seg button:not(.on):hover{background:rgba(255,255,255,.6)}
+.sl button:hover{box-shadow:inset 0 0 0 1.5px var(--rose);background:var(--pink-l)}
+.sl button.on:hover{background:var(--rose-d);box-shadow:none}
+.tog:hover{border-color:var(--rose);color:var(--rose)}
+.tog.on:hover{background:var(--rose-d);color:#fff}
+.drop:hover{background:var(--pink-l);border-color:var(--rose);color:var(--rose)}
+header a:hover{color:var(--rose-d);text-decoration:underline}
+.tk:hover{color:var(--rose-d)}
+.pthumb{transition:transform .2s}
+.pcardE:hover{border-color:#e7c9c9;box-shadow:0 4px 14px rgba(161,123,123,.08)}
+.row:hover{border-color:#e7c9c9}
+input.t:hover,textarea.t:hover,select.t:hover{border-color:#e2c3c3}
 @media(max-width:1100px){.wrap{grid-template-columns:1fr}.pv{position:relative;top:0;height:80vh}}
 </style>
 </head>
