@@ -40,9 +40,14 @@ textarea.t{resize:vertical;min-height:90px;line-height:1.65}
 .row .ops{display:flex;gap:4px}
 .op{width:30px;height:30px;border:0;border-radius:8px;background:var(--pink-l);color:var(--rose-d);font-weight:800}
 .op:disabled{opacity:.35}.op.del{background:#fbe3e3;color:#c55}
+.ord{width:36px;height:36px;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
 .row small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
 .row .thumb{width:84px;height:64px;border-radius:10px;object-fit:cover;background:var(--pink-l)}
-.row label.chk{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding-top:20px;white-space:nowrap}
+.tog{display:flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;font-size:14px;font-weight:800;color:var(--muted);white-space:nowrap;cursor:pointer;background:#fff;user-select:none}
+.tog input{position:absolute;opacity:0;pointer-events:none}
+.tog::before{content:"";width:14px;height:14px;border-radius:4px;border:2px solid #d9bcbc;box-sizing:border-box}
+.tog.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.tog.on::before{border-color:#fff;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a17b7b' stroke-width='4'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/10px no-repeat}
 .sub{margin:22px 0 10px;padding-top:16px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px}
 .sub h3{margin:0;font-size:16px;color:var(--rose-d)}
 .drop{border:2px dashed #e7c9c9;border-radius:14px;padding:18px;text-align:center;color:var(--muted);font-weight:700;cursor:pointer;margin-top:6px}
@@ -140,12 +145,13 @@ function rows(p,fields,addLabel,opts={}){
   return list.map((it,i)=>'<div class="row" style="grid-template-columns:'+cols+'">'+fields.map(([k,nm,kind])=>{
     const v=typeof it==="object"?it[k]:it;const path=p+"."+i+(typeof it==="object"?"."+k:"");
     if(kind==="img")return '<img class="thumb" src="'+esc(viewSrc(v))+'" alt="">';
-    if(kind==="chk")return '<label class="chk"><input type="checkbox" data-chk="'+path+'"'+(v?" checked":"")+'>'+nm+'</label>';
+    if(kind==="chk")return '<div><small>&nbsp;</small><label class="tog'+(v?" on":"")+'"><input type="checkbox" data-chk="'+path+'" data-redraw'+(v?" checked":"")+'>'+nm+'</label></div>';
+    if(kind==="price")return '<div><small>'+nm+'</small><input class="t" data-price="'+path+'" value="'+esc(v??"")+'" placeholder="예: 50000"></div>';
     if(kind==="lines")return '<div><small>'+nm+'</small><textarea class="t" data-lines="'+path+'" rows="'+Math.max(3,(v||[]).length+1)+'">'+esc((v||[]).join("\n"))+'</textarea></div>';
     if(kind==="zoom")return '<div><small>'+nm+'</small><input class="t" type="number" min="1" max="3" step="0.05" data-float="'+path+'" value="'+esc(v||1)+'"></div>';
     if(kind==="pos")return '<div><small>'+nm+'</small><select class="t" data-text="'+path+'">'+["가운데","위","아래","왼쪽","왼쪽 위","왼쪽 아래","오른쪽","오른쪽 위","오른쪽 아래"].map(o=>'<option'+((v||"가운데")===o?" selected":"")+'>'+o+'</option>').join("")+'</select></div>';
     return '<div><small>'+nm+'</small><input class="t" '+(kind==="num"?'type="number" step="1000" data-num':"data-text")+'="'+path+'" value="'+esc(v??"")+'"></div>';
-  }).join("")+'<div class="ops" style="padding-top:20px"><button class="op" data-mv="'+p+'" data-i="'+i+'" data-d="-1"'+(i?"":" disabled")+' title="위로">↑</button><button class="op" data-mv="'+p+'" data-i="'+i+'" data-d="1"'+(i<list.length-1?"":" disabled")+' title="아래로">↓</button><button class="op del" data-del="'+p+'" data-i="'+i+'" title="삭제">✕</button></div></div>').join("")+(addLabel?'<button class="btn line sm" data-add="'+p+'" data-tpl=\''+esc(JSON.stringify(opts.tpl??""))+'\'>+ '+addLabel+'</button>':"");
+  }).join("")+'<div class="ops" style="padding-top:18px;align-self:start"><button class="op" data-mv="'+p+'" data-i="'+i+'" data-d="-1"'+(i?"":" disabled")+' title="위로">↑</button><button class="op" data-mv="'+p+'" data-i="'+i+'" data-d="1"'+(i<list.length-1?"":" disabled")+' title="아래로">↓</button><button class="op del" data-del="'+p+'" data-i="'+i+'" title="삭제">✕</button></div></div>').join("")+(addLabel?'<button class="btn line sm" data-add="'+p+'" data-tpl=\''+esc(JSON.stringify(opts.tpl??""))+'\'>+ '+addLabel+'</button>':"");
 }
 const viewSrc=v=>NEW.has(v)?NEW.get(v).url:v;
 
@@ -155,7 +161,7 @@ function drawPanel(){
   if(tab==="basic"){
     h+='<div class="fld"><label>프로필 사진</label><div style="display:flex;align-items:center;gap:14px"><img src="'+esc(viewSrc(D.artist.profile))+'" style="width:84px;height:84px;border-radius:50%;object-fit:cover;background:#fde4e4"><button class="btn line sm" data-pick="profile">사진 바꾸기</button></div></div>';
     h+=text("artist.hello","인사 첫마디")+text("artist.title","분홍색 부분")+text("artist.titleEnd","뒷부분");
-    h+=lines("artist.greeting","인사말",HL);
+    h+=lines("artist.greeting","인사말","한 줄에 한 문장씩 적어 주세요.");
     h+='<div class="sub"><h3>예약 슬롯</h3></div><p class="help">칸을 누르면 <b>예약 가능 ↔ 예약 완료</b>가 바뀌어요. 이번 달부터 자동으로 보여요.</p>';
     h+='<div class="fld"><label>보여 줄 개월 수</label><input class="t" type="number" min="1" max="12" data-num="slots.months" value="'+(D.slots.months||5)+'" style="max-width:120px"></div>';
     const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"numeric"}).formatToParts(new Date());let y=+p.find(x=>x.type==="year").value,m=+p.find(x=>x.type==="month").value;
@@ -165,38 +171,35 @@ function drawPanel(){
   }
   if(tab==="guide"){h+=lines("guide","주의사항",HL)+lines("guideReject","거절 사유 (맨 아래 | 목록)","")}
   if(tab==="partners"){
-    h+='<p class="help">작가님 한 분당 카드 하나예요. 카드를 누르면 열릴 <b>작가님 페이지 주소</b>와 <b>썸네일 그림 주소</b>를 넣어 주세요. 그림 주소는 아트머그 상품 사진에서 <b>오른쪽 클릭 → 이미지 주소 복사</b>로 가져올 수 있어요. 그림 속 글자가 잘리면 <b>확대</b>(예: 1.4)와 <b>확대 기준</b>으로 보이는 부분을 고를 수 있어요.</p>';
+    h+='<p class="help">작가님 한 분당 카드 하나예요. 카드를 누르면 열릴 <b>작가님 페이지 주소</b>와 <b>썸네일 그림 주소</b>를 넣어 주세요. 그림 주소는 아트머그 상품 사진에서 <b>오른쪽 클릭 → 이미지 주소 복사</b>로 가져올 수 있어요. <b>썸네일 올리기</b>로 그림을 직접 넣으면, 주소보다 <b>직접 넣은 그림이 먼저</b> 보여요.</p>';
     const L=D.partners||[];
-    h+=L.map((x,i)=>{const P="partners."+i+".";const th=x.img?viewSrc(x.img):"";const z=+x.zoom>1?' style="transform:scale('+(+x.zoom)+');transform-origin:'+({"가운데":"50% 50%","위":"50% 0%","아래":"50% 100%","왼쪽":"0% 50%","왼쪽 위":"0% 0%","왼쪽 아래":"0% 100%","오른쪽":"100% 50%","오른쪽 위":"100% 0%","오른쪽 아래":"100% 100%"}[x.pos]||"50% 50%")+'"':"";
-      return '<div class="pcardE"><div class="pthumb">'+(th?'<img src="'+esc(th)+'" alt=""'+z+'>':'<span>그림 없음</span>')+'</div><div class="pf">'
+    h+=L.map((x,i)=>{const P="partners."+i+".";const th=x.thumb?viewSrc(x.thumb):(x.img?viewSrc(x.img):"");const z=!x.thumb&&+x.zoom>1?' style="transform:scale('+(+x.zoom)+');transform-origin:'+({"가운데":"50% 50%","위":"50% 0%","아래":"50% 100%","왼쪽":"0% 50%","왼쪽 위":"0% 0%","왼쪽 아래":"0% 100%","오른쪽":"100% 50%","오른쪽 위":"100% 0%","오른쪽 아래":"100% 100%"}[x.pos]||"50% 50%")+'"':"";
+      return '<div class="pcardE"><div><div class="pthumb">'+(th?'<img src="'+esc(th)+'" alt=""'+z+'>':'<span>그림 없음</span>')+'</div><button class="btn line sm" data-thumb="'+i+'" style="width:100%;margin-top:8px">썸네일 올리기</button>'+(x.thumb?'<button class="btn line sm" data-unthumb="'+i+'" style="width:100%;margin-top:6px;color:#c55">올린 썸네일 지우기</button><p class="help" style="margin:6px 0 0;text-align:center">직접 올린 그림 사용 중</p>':"")+'</div><div class="pf">'
       +'<div class="g3"><div><small>이름</small><input class="t" data-text="'+P+'name" value="'+esc(x.name)+'" placeholder="예: 양초"></div><div><small>분야</small><input class="t" data-text="'+P+'field" value="'+esc(x.field)+'" placeholder="예: 일러스트"></div><div class="ops"><button class="op" data-mv="partners" data-i="'+i+'" data-d="-1"'+(i?"":" disabled")+' title="위로">↑</button><button class="op" data-mv="partners" data-i="'+i+'" data-d="1"'+(i<L.length-1?"":" disabled")+' title="아래로">↓</button><button class="op del" data-del="partners" data-i="'+i+'" title="삭제">✕</button></div></div>'
       +'<div><small>할인 내용</small><input class="t" data-text="'+P+'benefit" value="'+esc(x.benefit)+'" placeholder="예: 일러스트 10만원 할인"></div>'
       +'<div><small>작가님 페이지 주소 (카드를 누르면 열려요)</small><input class="t" data-text="'+P+'link" value="'+esc(x.link)+'" placeholder="https://artmug.kr/..."></div>'
       +'<div><small>썸네일 그림 주소</small><input class="t" data-text="'+P+'img" data-redraw value="'+esc(x.img)+'" placeholder="https://artmugfile2.cafe24.com/..."></div>'
-      +'<div class="g2"><div><small>확대</small><input class="t" type="number" min="1" max="3" step="0.05" data-float="'+P+'zoom" data-redraw value="'+esc(x.zoom||1)+'"></div><div><small>확대 기준</small><select class="t" data-text="'+P+'pos" data-redraw>'+["가운데","위","아래","왼쪽","왼쪽 위","왼쪽 아래","오른쪽","오른쪽 위","오른쪽 아래"].map(o=>'<option'+((x.pos||"가운데")===o?" selected":"")+'>'+o+'</option>').join("")+'</select></div></div>'
       +'</div></div>'}).join("");
     h+='<button class="btn line sm" data-add="partners" data-tpl=\''+esc(JSON.stringify({name:"",field:"일러스트",benefit:"",link:"https://artmug.kr/index.php?channel=view&uid=",img:""}))+'\'>+ 협업 작가 추가</button>';
   }
   if(tab==="portfolio"){
     h+='<p class="help">위에서부터 순서대로 보여요 (맨 위가 첫 화면). 새 쇼케이스 영상은 유튜브 주소를 붙여 넣으면 <b>맨 위에</b> 들어가요.</p>';
-    h+='<div style="display:flex;gap:8px;margin-bottom:14px"><input class="t" id="ytIn" placeholder="유튜브 영상 주소 (예: https://youtu.be/...)"><input class="t" id="ytTitle" placeholder="제목 (예: Panda)" style="max-width:180px"><button class="btn sm" data-ytadd="1" style="white-space:nowrap">맨 위에 추가</button></div>';
-    h+=(D.portfolio||[]).map((x,i,a)=>{x=typeof x==="string"?{src:x}:x;const th=x.yt?"https://i.ytimg.com/vi/"+x.yt+"/mqdefault.jpg":viewSrc(x.src);return '<div class="row" style="grid-template-columns:110px 1fr 1fr auto"><img class="thumb" style="width:110px;height:62px" src="'+esc(th)+'" alt=""><div><small>제목</small><input class="t" data-text="portfolio.'+i+'.title" value="'+esc(x.title||"")+'"></div><div><small>'+(x.yt?"유튜브 영상":"그림")+'</small><input class="t" readonly value="'+esc(x.yt?"youtu.be/"+x.yt:x.src)+'" style="color:#857878"></div><div class="ops" style="padding-top:20px"><button class="op" data-mv="portfolio" data-i="'+i+'" data-d="-1"'+(i?"":" disabled")+'>↑</button><button class="op" data-mv="portfolio" data-i="'+i+'" data-d="1"'+(i<a.length-1?"":" disabled")+'>↓</button><button class="op del" data-del="portfolio" data-i="'+i+'">✕</button></div></div>'}).join("");
-    h+='<div class="drop" data-drop="portfolio">그림을 넣고 싶으면 여기를 누르거나 끌어다 놓으세요</div>';
+    h+='<div style="display:flex;gap:8px;margin-bottom:14px"><input class="t" id="ytIn" placeholder="유튜브 영상 주소 (예: https://youtu.be/...)"><button class="btn sm" data-ytadd="1" style="white-space:nowrap">맨 위에 추가</button></div>';
+    h+=(D.portfolio||[]).map((x,i,a)=>{x=typeof x==="string"?{src:x}:x;const th=x.yt?"https://i.ytimg.com/vi/"+x.yt+"/mqdefault.jpg":viewSrc(x.src);return '<div class="row" style="grid-template-columns:44px 110px 1fr auto;align-items:center"><div class="ord">'+(i+1)+'</div><img class="thumb" style="width:110px;height:62px" src="'+esc(th)+'" alt=""><div><small>'+(i+1)+'번째 '+(x.yt?"유튜브 영상":"그림")+'</small><input class="t" readonly value="'+esc(x.yt?"https://youtu.be/"+x.yt:x.src)+'" style="color:#857878"></div><div class="ops"><button class="op" data-mv="portfolio" data-i="'+i+'" data-d="-1"'+(i?"":" disabled")+'>↑</button><button class="op" data-mv="portfolio" data-i="'+i+'" data-d="1"'+(i<a.length-1?"":" disabled")+'>↓</button><button class="op del" data-del="portfolio" data-i="'+i+'">✕</button></div></div>'}).join("");
     h+='<div style="margin-top:16px">'+text("portfolioChannel","아래 \'유튜브 채널에서 더 보기\' 주소","비워 두면 버튼이 안 보여요")+'</div>';
   }
   if(tab==="showcase"){h+='<p class="help">3개씩 한 줄로 보여요. 영상은 <b>mp4</b>로 올려 주세요 (GIF는 너무 무거워서 안 받아요).</p>'+rows("showcase",[["label","이름","text","1fr"],["src","영상 파일","text","2fr"]],"")+'<div class="drop" data-drop="showcase">여기를 누르거나 mp4 영상을 끌어다 놓으세요</div>'}
   if(tab==="provide"){h+='<div class="fld"><label>기본제공</label>'+rows("provide.basic",[["title","제목","text","140px"],["items","내용 (한 줄에 하나)","lines","1fr"]],"묶음 추가",{tpl:{title:"",items:[]}})+'</div>'+lines("provide.options","추가옵션","한 줄에 하나씩. 마지막 줄이 '기타 문의'면 위에 점 세 개가 들어가요.")}
   if(tab==="etc"){h+=lines("steps","작업순서","한 줄에 한 단계씩")+lines("stepNote","작업순서 아래 설명",HL)+lines("aftercare","사후관리",HL)+lines("usage","사용범위",HL)}
   if(tab==="price"){
-    h+='<p class="help">가격은 숫자만 적어 주세요 (예: 500000). <b>~ 붙이기</b>를 켜면 "500,000원~"처럼 보여요. <b>준비 중</b>을 켜면 가격 대신 "준비 중"이 보이고 계산에서 빠져요.</p><div class="fld"><label>기본 리깅</label>'+rows("estimate.base",[["name","이름","text","1fr"],["tag","작은 표시 (예: 할인 이벤트)","text","1fr"],["price","가격","num","120px"],["from","~ 붙이기","chk","auto"]],"타입 추가",{tpl:{name:"",tag:"",price:0,from:true}})+'</div>';
-    (D.estimate.groups||[]).forEach((g,gi)=>{h+='<div class="sub"><input class="t" data-text="estimate.groups.'+gi+'.title" value="'+esc(g.title)+'" style="max-width:260px;font-weight:800"><button class="op del" data-del="estimate.groups" data-i="'+gi+'" title="묶음 삭제">✕</button></div>'+rows("estimate.groups."+gi+".items",[["name","이름","text","1.3fr"],["note","작은 설명","text","1.2fr"],["unit","단위","text","80px"],["price","가격","num","110px"],["soon","준비 중","chk","auto"]],"항목 추가",{tpl:{name:"",note:"",unit:"",price:0}})});
+    h+='<p class="help">가격 칸에는 숫자만 적으면 "50,000원"으로 보이고, <b>글자나 기호를 섞어 쓰면 적은 그대로</b> 보여요 (예: 500,000원~ / 별도 문의). 계산에는 적힌 숫자만 쓰여요. <b>준비 중</b>을 누르면 가격 대신 "준비 중"이 보이고 고를 수 없게 돼요.</p><div class="fld"><label>기본 리깅</label>'+rows("estimate.base",[["name","이름","text","1fr"],["tag","작은 표시 (예: 할인 이벤트)","text","1fr"],["price","가격","price","130px"],["soon","준비 중","chk","92px"]],"타입 추가",{tpl:{name:"",tag:"",price:""}})+'</div>';
+    (D.estimate.groups||[]).forEach((g,gi)=>{h+='<div class="sub"><input class="t" data-text="estimate.groups.'+gi+'.title" value="'+esc(g.title)+'" style="max-width:260px;font-weight:800"><button class="op del" data-del="estimate.groups" data-i="'+gi+'" title="묶음 삭제">✕</button></div>'+rows("estimate.groups."+gi+".items",[["name","이름","text","1.3fr"],["note","작은 설명","text","1.2fr"],["unit","단위","text","72px"],["price","가격","price","120px"],["soon","준비 중","chk","92px"]],"항목 추가",{tpl:{name:"",note:"",unit:"",price:""}})});
     h+='<div style="margin-top:14px"><button class="btn line sm" data-add="estimate.groups" data-tpl=\''+esc(JSON.stringify({title:"새 묶음",items:[]}))+'\'>+ 옵션 묶음 추가</button></div>';
     h+='<div style="margin-top:20px">'+text("estimate.note","합계 아래 안내 문구")+'</div>';
   }
-  if(tab==="form"){h+='<p class="help">질문과 칸 안에 흰 글씨로 보일 안내 문구예요. 2번 <b>타입</b>은 견적표에서 고른 게 자동으로 들어가요. "추가 옵션"이 들어간 질문에는 견적표 옵션이 자동으로 붙어요.</p>'+rows("form",[["q","질문","text","1fr"],["hint","안내 문구","text","2fr"],["long","큰 칸","chk","auto"]],"질문 추가",{tpl:{q:"",hint:"",long:false}})}
+  if(tab==="form"){h+='<p class="help">질문과 칸 안에 흰 글씨로 보일 안내 문구예요. 2번 <b>타입</b>은 견적표에서 고른 게 자동으로 들어가요. "추가 옵션"이 들어간 질문에는 견적표 옵션이 자동으로 붙어요.</p>'+rows("form",[["q","질문","text","1fr"],["hint","안내 문구 (칸 크기는 글자 길이에 맞춰 자동으로 늘어나요)","text","2fr"]],"질문 추가",{tpl:{q:"",hint:""}})}
   $("panel").innerHTML=h;
 }
-function rows2links(){return '<div class="fld"><label>작가님 페이지 주소 (카드를 누르면 열려요)</label>'+(D.partners||[]).map((p,i)=>'<input class="t" data-text="partners.'+i+'.link" value="'+esc(p.link)+'" placeholder="'+esc(p.name)+' 작가님 아트머그 주소" style="margin-bottom:6px"><input class="t" data-text="partners.'+i+'.img" value="'+esc(p.img)+'" placeholder="'+esc(p.name)+' 작가님 썸네일 그림 주소" style="margin-bottom:12px;font-size:13px;color:#857878">').join("")+'</div>'}
 
 /* ---------- 입력 처리 ---------- */
 const TAB_SEC={basic:"intro",portfolio:"portfolio",showcase:"showcase",provide:"provide",etc:"steps",partners:"partners",price:"estimate",form:"apply",guide:"guide"};
@@ -206,16 +209,19 @@ $("panel").addEventListener("input",e=>{const t=e.target;
   if(t.dataset.float!=null)set(t.dataset.float,Math.min(3,Math.max(1,+t.value||1)));
   if(t.dataset.num!=null)set(t.dataset.num,Math.max(0,Math.round(+t.value||0)));
   if(t.dataset.lines!=null)set(t.dataset.lines,t.value.split("\n").map(s=>s.trim()).filter(Boolean));
-  if(t.dataset.chk!=null)set(t.dataset.chk,t.checked);
+  if(t.dataset.chk!=null){set(t.dataset.chk,t.checked);t.closest(".tog")&&t.closest(".tog").classList.toggle("on",t.checked)}
+  if(t.dataset.price!=null){const v=t.value.trim();set(t.dataset.price,/^[0-9]+$/.test(v)?+v:v)}
   if(t.dataset.num==="slots.months")drawPanel();
 });
 $("panel").addEventListener("change",e=>{if(e.target.dataset.lines!=null||e.target.dataset.redraw!=null)drawPanel()});
 $("panel").onclick=e=>{const b=e.target.closest("button,.drop");if(!b||busy)return;
-  if(b.dataset.ytadd){const u=$("ytIn").value.trim(),m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||u.match(/^([\w-]{11})$/);if(!m){alert("유튜브 영상 주소를 확인해 주세요.");return}D.portfolio=(D.portfolio||[]);D.portfolio.unshift({yt:m[1],title:$("ytTitle").value.trim()});changed();drawPanel();return}
+  if(b.dataset.ytadd){const u=$("ytIn").value.trim(),m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||u.match(/^([\w-]{11})$/);if(!m){alert("유튜브 영상 주소를 확인해 주세요.");return}D.portfolio=(D.portfolio||[]);D.portfolio.unshift({yt:m[1]});changed();drawPanel();return}
   if(b.dataset.slot){const s=new Set(D.slots.booked||[]);s.has(b.dataset.slot)?s.delete(b.dataset.slot):s.add(b.dataset.slot);D.slots.booked=[...s].sort();changed();drawPanel()}
   if(b.dataset.mv){const a=get(b.dataset.mv),i=+b.dataset.i,j=i+ +b.dataset.d;[a[i],a[j]]=[a[j],a[i]];changed();drawPanel()}
   if(b.dataset.del){const a=get(b.dataset.del),i=+b.dataset.i;if(!confirm("이 항목을 지울까요? (저장해야 실제로 지워져요)"))return;const it=a.splice(i,1)[0];forget(it);changed();drawPanel()}
   if(b.dataset.add){const a=get(b.dataset.add)||set(b.dataset.add,[])||get(b.dataset.add);a.push(JSON.parse(b.dataset.tpl||'""'));changed();drawPanel()}
+  if(b.dataset.thumb!=null){const i=+b.dataset.thumb;pick("image/*",false,async f=>{try{const p="assets/partners/t-"+Date.now()+".webp";const blob=await toWebp(f[0],[800,600],.85);NEW.set(p,{blob,url:URL.createObjectURL(blob)});const x=D.partners[i];if(x.thumb)forget(x.thumb);x.thumb=p;changed();drawPanel()}catch(e){alert("그림을 바꾸지 못했어요. 크롬이나 엣지에서 다시 해 주세요.")}})}
+  if(b.dataset.unthumb!=null){const x=D.partners[+b.dataset.unthumb];forget(x.thumb);delete x.thumb;changed();drawPanel()}
   if(b.dataset.pick==="profile")pick("image/*",false,async f=>{const p="assets/img/profile-"+Date.now()+".webp";NEW.set(p,{blob:await toWebp(f[0],[600,600],.86)});NEW.get(p).url=URL.createObjectURL(NEW.get(p).blob);forget(D.artist.profile);D.artist.profile=p;changed();drawPanel()});
   if(b.dataset.drop)pick(b.dataset.drop==="portfolio"?"image/*":"video/mp4",true,f=>addFiles(b.dataset.drop,f));
 };
@@ -224,7 +230,7 @@ $("panel").onclick=e=>{const b=e.target.closest("button,.drop");if(!b||busy)retu
 function pick(accept,multi,cb){const i=document.createElement("input");i.type="file";i.accept=accept;i.multiple=multi;i.onchange=()=>i.files.length&&cb(i.files);i.click()}
 // 새로 올린 파일을 지우면 올리지 않고, 원래 있던 파일이면 저장할 때 같이 지움
 function forget(it){const paths=[];const walk=v=>{if(typeof v==="string")paths.push(v);else if(v&&typeof v==="object")Object.values(v).forEach(walk)};walk(it);
-  paths.forEach(p=>{if(NEW.has(p)){URL.revokeObjectURL(NEW.get(p).url);NEW.delete(p);const w=p.replace(/\.mp4$/,".webp");if(w!==p&&NEW.has(w))NEW.delete(w)}else if(/^assets\/(portfolio|video|img)\//.test(p)&&!/\/profile\.png$/.test(p)){DEL.add(p);if(p.endsWith(".mp4"))DEL.add(p.replace(/\.mp4$/,".webp"))}})}
+  paths.forEach(p=>{if(NEW.has(p)){URL.revokeObjectURL(NEW.get(p).url);NEW.delete(p);const w=p.replace(/\.mp4$/,".webp");if(w!==p&&NEW.has(w))NEW.delete(w)}else if(/^assets\/(portfolio|video|img|partners)\//.test(p)&&!/\/profile\.png$/.test(p)){DEL.add(p);if(p.endsWith(".mp4"))DEL.add(p.replace(/\.mp4$/,".webp"))}})}
 
 /* ---------- 파일 변환 ---------- */
 const fit=(w,h,[mw,mh])=>{const s=Math.min(1,mw/w,mh/h);return[Math.round(w*s),Math.round(h*s)]};

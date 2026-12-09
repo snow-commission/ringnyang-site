@@ -248,18 +248,15 @@
       {
         "name": "LD 전신",
         "tag": "선착순 할인 이벤트",
-        "price": 500000,
-        "from": true
+        "price": "500,000원~"
       },
       {
         "name": "LD 반신",
-        "price": 500000,
-        "from": true
+        "price": "500,000원~"
       },
       {
         "name": "SD 전신",
-        "price": 200000,
-        "from": true
+        "price": "200,000원~"
       }
     ],
     "groups": [
