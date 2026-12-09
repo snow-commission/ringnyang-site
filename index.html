@@ -68,8 +68,6 @@ section:first-child{margin-top:0}
 .pcard .field{display:inline-flex;align-items:center;height:22px;font-size:12.5px;font-weight:800;line-height:1;color:#fff;background:var(--pink);border-radius:999px;padding:0 10px;margin-bottom:6px}
 .pcard h3{margin:0;font:400 23px/1.25 var(--title);color:var(--rose-d)}
 .pcard p{margin:3px 0 0;font-size:14.5px;font-weight:800;color:var(--accent);line-height:1.45}
-.sub-note{text-align:center;color:var(--muted);font-size:14px;margin:-14px 0 26px}
-.sub-note b{color:var(--rose)}
 
 /* 포트폴리오 */
 .pf-viewer{position:relative;max-width:920px;margin:0 auto}
@@ -139,7 +137,13 @@ section:first-child{margin-top:0}
 .card{background:#fff;border-radius:26px;padding:30px 34px;box-shadow:0 0 0 1px #f6dede,0 8px 26px rgba(244,150,150,.16)}
 .card+.card{margin-top:22px}
 .card h3{margin:0 0 4px;font:400 24px var(--title);color:var(--rose-d)}
-.card .desc{margin:0 0 18px;font-size:14.5px;color:var(--muted)}
+.hint{display:flex;justify-content:center;margin:-10px 0 26px}
+.hint>span{display:inline-flex;align-items:center;gap:10px;padding:10px 20px 10px 12px;border-radius:999px;background:#fff;border:2px solid #f3cccc;box-shadow:0 4px 14px rgba(244,150,150,.18);font-size:15.5px;font-weight:700;line-height:1.4;color:var(--ink)}
+.hint i,.card .desc i{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--rose);color:#fff}
+.hint i svg,.card .desc i svg{width:17px;height:17px}
+.hint em.t{font-style:normal;color:inherit}
+.hint b,.card .desc b{color:var(--accent);font-weight:800}
+.card .desc{display:flex;align-items:center;gap:12px;margin:0 0 20px;padding:12px 16px;border-radius:16px;background:var(--pink-xl);border:2px solid #f6d8d8;font-size:15.5px;font-weight:700;line-height:1.55;color:var(--ink)}
 .est-group{margin-top:22px}
 .est-group h4{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--rose)}
 .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
@@ -216,8 +220,6 @@ html[data-embed] .quick{display:none}
 .vcard .v{position:relative;cursor:zoom-in}
 .vcard .v::after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(161,123,123,.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m20 20-4.2-4.2M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transform:scale(.85);transition:all .2s}
 .vcard .v:hover::after{opacity:1;transform:none}
-.zoom-hint{text-align:center;color:var(--muted);font-size:14px;margin:-14px 0 24px}
-.zoom-hint b{color:var(--rose)}
 .vlb{position:fixed;inset:0;z-index:100;background:rgba(60,44,44,.72);display:none;align-items:center;justify-content:center;padding:20px}
 .vlb.open{display:flex}
 .vlb-box{position:relative;display:inline-block;max-width:min(860px,100%);text-align:center}
@@ -232,6 +234,8 @@ html[data-embed] .quick{display:none}
 .vlb-nav.prev{left:-70px}.vlb-nav.next{right:-70px}
 @media(max-width:1020px){.vlb-nav.prev{left:8px}.vlb-nav.next{right:8px}.vlb-nav{width:42px;height:42px;background:rgba(161,123,123,.9)}.vlb-x{top:-14px;right:-6px}}
 @media(max-width:860px){
+  .hint>span{font-size:14px;padding:8px 14px 8px 9px;gap:8px}.hint i{width:26px;height:26px}
+  .card .desc{font-size:14.5px;padding:11px 13px}
   main{padding:16px 16px 50px}
   section{margin-top:58px}
   .badge{margin-bottom:22px}.badge span{font-size:21px;height:44px;padding:0 24px 0 18px}
@@ -282,7 +286,7 @@ html[data-embed] .quick{display:none}
 
   <section id="showcase">
     <div class="badge"><span data-badge>움직임 샘플</span></div>
-    <p class="zoom-hint">영상을 누르면 <b>크게 볼 수 있어요</b></p>
+    <p class="hint"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2M11 8.3v5.4M8.3 11h5.4"/></svg></i><em class="t">영상을 누르면 <b>크게 볼 수 있어요</b></em></span></p>
     <div class="vgrid" id="vgrid"></div>
   </section>
 
@@ -312,7 +316,7 @@ html[data-embed] .quick{display:none}
 
   <section id="partners">
     <div class="badge"><span data-badge>협업 작가</span></div>
-    <p class="sub-note">카드를 누르면 <b>작가님 페이지</b>가 새 탭으로 열려요</p>
+    <p class="hint"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></i><em class="t">카드를 누르면 <b>작가님 페이지</b>가 새 탭으로 열려요</em></span></p>
     <div class="partners" id="partnerList"></div>
   </section>
 
@@ -320,7 +324,7 @@ html[data-embed] .quick{display:none}
     <div class="badge"><span data-badge>견적표</span></div>
     <div class="apply">
       <div class="card">
-        <p class="desc">원하시는 타입과 옵션을 고르면 예상 금액이 바로 계산돼요.</p>
+        <p class="desc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></i><span>원하시는 타입과 옵션을 고르면 <b>예상 금액이 바로 계산</b>돼요.</span></p>
         <div class="est-group"><h4>기본 리깅</h4><div class="types" id="typeList"></div></div>
         <div id="groupList"></div>
         <div class="est-group"><h4>협업 작가 할인</h4><div class="pchips" id="partnerSel"></div><p class="pchip-note" id="partnerNote"></p></div>
@@ -334,7 +338,7 @@ html[data-embed] .quick{display:none}
     <div class="badge"><span data-badge>신청서</span></div>
     <div class="apply">
       <div class="card">
-        <p class="desc">칸을 누르면 안내 문구가 사라져요. 다 적은 뒤 <b>복사하기</b>를 누르면 위 견적표에서 고른 내용까지 한 번에 복사돼요. 문의에 붙여 넣어 주세요.</p>
+        <p class="desc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></i><span>칸을 누르면 안내 문구가 사라져요. 다 적은 뒤 <b>복사하기</b>를 누르면 견적표에서 고른 내용까지 <b>한 번에 복사</b>돼요. 문의에 붙여 넣어 주세요.</span></p>
         <div id="formList"></div>
         <div class="btns"><button class="btn copy" id="copyBtn">견적 + 신청서 복사하기</button><button class="btn reset" id="resetBtn">초기화</button></div>
         <button class="ask-btn" id="askBtn">문의하기</button>
