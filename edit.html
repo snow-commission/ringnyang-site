@@ -136,7 +136,7 @@ function set(p,v){const ks=p.split(".");let o=D;ks.slice(0,-1).forEach(k=>{if(o[
 const TABS=[
  ["basic","인사 · 슬롯"],["portfolio","포트폴리오"],["showcase","움직임 샘플"],["provide","제공목록"],["etc","작업순서 · 사후관리 · 사용범위"],["partners","협업 작가"],["price","가격표"],["form","신청서"],["guide","주의사항"]
 ];
-const HL='<code>[[ ]]</code>로 감싼 글자는 분홍색으로 강조돼요. 한 줄에 한 문장씩 적어 주세요.';
+const HL='<code>[[ ]]</code>로 감싼 글자는 분홍색으로 강조. 한 줄에 한 문장씩 적어 주세요.';
 function lines(p,label,help){return '<div class="fld"><label>'+label+'</label>'+(help?'<p class="help">'+help+'</p>':"")+'<textarea class="t" data-lines="'+p+'" rows="'+Math.max(3,(get(p)||[]).length+1)+'">'+esc((get(p)||[]).join("\n"))+'</textarea></div>'}
 function text(p,label,help){return '<div class="fld"><label>'+label+'</label>'+(help?'<p class="help">'+help+'</p>':"")+'<input class="t" data-text="'+p+'" value="'+esc(get(p))+'"></div>'}
 // 여러 칸짜리 목록. fields: [key, 이름, 종류(text|num|chk|lines|img), 너비]
@@ -190,7 +190,7 @@ function drawPanel(){
   }
   if(tab==="showcase"){h+='<p class="help">3개씩 한 줄로 보여요. 영상은 <b>mp4</b>로 올려 주세요 (GIF는 너무 무거워서 안 받아요).</p>'+rows("showcase",[["label","이름","text","1fr"],["src","영상 파일","text","2fr"]],"")+'<div class="drop" data-drop="showcase">여기를 누르거나 mp4 영상을 끌어다 놓으세요</div>'}
   if(tab==="provide"){h+='<div class="fld"><label>기본제공</label>'+rows("provide.basic",[["title","제목","text","140px"],["items","내용 (한 줄에 하나)","lines","1fr"]],"묶음 추가",{tpl:{title:"",items:[]}})+'</div>'+lines("provide.options","추가옵션","한 줄에 하나씩. 마지막 줄이 '기타 문의'면 위에 점 세 개가 들어가요.")}
-  if(tab==="etc"){h+=lines("steps","작업순서","한 줄에 한 단계씩")+lines("stepNote","작업순서 아래 설명",HL)+lines("aftercare","사후관리",HL)+lines("usage","사용범위",HL)}
+  if(tab==="etc"){h+=lines("steps","작업순서","한 줄에 한 단계")+lines("stepNote","작업순서 아래 설명",HL)+lines("aftercare","사후관리",HL)+lines("usage","사용범위",HL)}
   if(tab==="price"){
     h+='<p class="help">가격 칸에는 숫자만 적으면 "50,000원"으로 보이고, <b>글자나 기호를 섞어 쓰면 적은 그대로</b> 보여요 (예: 500,000원~ / 별도 문의). 계산에는 적힌 숫자만 쓰여요. <b>준비 중</b>을 누르면 가격 대신 "준비 중"이 보이고 고를 수 없게 돼요.</p><div class="fld"><label>기본 리깅</label>'+rows("estimate.base",[["name","이름","text","1fr"],["tag","작은 표시 (예: 할인 이벤트)","text","1fr"],["price","가격","price","130px"],["soon","준비 중","chk","92px"]],"타입 추가",{tpl:{name:"",tag:"",price:""}})+'</div>';
     (D.estimate.groups||[]).forEach((g,gi)=>{h+='<div class="sub"><input class="t" data-text="estimate.groups.'+gi+'.title" value="'+esc(g.title)+'" style="max-width:260px;font-weight:800"><button class="op del" data-del="estimate.groups" data-i="'+gi+'" title="묶음 삭제">✕</button></div>'+rows("estimate.groups."+gi+".items",[["name","이름","text","1.3fr"],["note","작은 설명","text","1.2fr"],["unit","단위","text","72px"],["price","가격","price","120px"],["soon","준비 중","chk","92px"]],"항목 추가",{tpl:{name:"",note:"",unit:"",price:""}})});
