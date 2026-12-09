@@ -50,9 +50,10 @@ section:first-child{margin-top:0}
 .bunny .ears{position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;max-width:96%;height:auto;filter:drop-shadow(0 0 16px var(--glow))}
 .bunny .face{position:relative;background:#fff;border-radius:46% 46% 42% 42% / 30% 30% 22% 22%;padding:70px 70px 90px;box-shadow:0 0 0 10px rgba(255,255,255,.55),0 0 34px var(--glow),inset 0 0 46px rgba(249,185,186,.32);text-align:center}
 .bunny .badge{margin:-104px 0 34px}
-.bunny p{margin:0;font-size:17px;line-height:1.82;color:var(--ink)}
-.reject{display:inline-block;text-align:left;margin-top:2px}
-.reject p::before{content:"|";margin-right:6px;color:var(--muted)}
+.bunny p{margin:0;font-size:17px;font-weight:600;line-height:1.82;color:var(--ink)}
+.bunny em{font-weight:700}
+.reject{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.bunny .reject p{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:var(--pink-xl);border:1.5px solid #f3cccc;font-size:15px;font-weight:700;line-height:1;color:var(--rose-d)}
 .tail{position:absolute;right:16%;bottom:-18px;width:86px;height:58px;border-radius:50%;background:#fff;box-shadow:0 0 18px var(--glow);z-index:-1}
 
 /* 협업 작가 */
@@ -104,7 +105,7 @@ section:first-child{margin-top:0}
 .vcard{flex:0 0 calc((100% - 44px)/3);margin:0}
 .vcard .v{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 4px #fff,0 0 18px rgba(244,150,150,.3);aspect-ratio:920/824}
 .vcard video{width:100%;height:100%;display:block;object-fit:cover;transform:scale(1.015)}
-.vcard figcaption{text-align:center;margin-top:10px;font:400 18px var(--title);color:var(--rose)}
+.vcard figcaption{text-align:center;margin-top:10px;font:400 18px/24px var(--title);height:24px;color:var(--rose)}
 
 /* 제공목록 */
 .provide{display:grid;grid-template-columns:1fr 1fr;gap:40px}
@@ -130,6 +131,7 @@ section:first-child{margin-top:0}
 .step i svg{width:20px;height:20px}
 .lines{text-align:center;margin-top:34px}
 .lines p{margin:0;font-size:17px;font-weight:600;color:var(--text);line-height:1.8}
+.lines p,.bunny p,.hello p,.pcard p{text-wrap:balance}
 .lines em{font-weight:700}
 
 /* 견적 & 신청서 */
@@ -166,6 +168,7 @@ section:first-child{margin-top:0}
 .qty button:hover{background:var(--pink-l)}
 .qty output{width:30px;text-align:center;font-weight:800;color:var(--ink);font-size:15px;line-height:32px;font-variant-numeric:tabular-nums}
 .orow.soon .nm{color:var(--muted)}.soon-tag{display:inline-flex;align-items:center;height:26px;line-height:1;padding:0 12px;border-radius:999px;background:#f1e6e6;color:var(--muted);font-size:13px;font-weight:800}
+.qslot{flex:none;width:98px;display:flex;justify-content:center}
 .orow.on{background:linear-gradient(90deg,var(--pink-xl),#fff)}
 .orow.on .qty{border-color:var(--rose)}
 select{font:inherit;font-size:15.5px;width:100%;padding:11px 14px;border:2px solid #f3d6d6;border-radius:14px;background:#fff;color:var(--ink);appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a17b7b' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:18px}
@@ -254,7 +257,7 @@ html[data-embed] .quick{display:none}
   .pcard h3{font-size:19px}.pcard p{font-size:13px}
   .pf-btn{width:42px;height:42px}.pf-btn.prev{left:6px}.pf-btn.next{right:6px}
   .vgrid{gap:10px}.vcard{flex-basis:calc((100% - 20px)/3)}
-  .vcard .v{border-radius:12px}.vcard figcaption{font-size:15px;margin-top:6px}
+  .vcard .v{border-radius:12px}.vcard figcaption{font-size:15px;line-height:20px;height:20px;margin-top:6px}
   .provide{grid-template-columns:1fr;gap:42px}
   .pbox .in{padding:38px 26px 32px}.pbox>h3{font-size:27px}
   .pbox li{font-size:15.5px}
@@ -262,10 +265,12 @@ html[data-embed] .quick{display:none}
   .step i{width:22px}.step i svg{width:16px;height:16px}
   .lines p{font-size:15px}
   .card{padding:24px 18px;border-radius:22px}
-  .orow{flex-wrap:wrap;gap:6px 10px}.orow .nm{flex-basis:100%}.orow .pr{min-width:0;text-align:left;flex:1}
   .total strong{font-size:25px}
 }
-@media(max-width:420px){.vgrid{gap:7px}.vcard{flex-basis:calc((100% - 14px)/3)}.vcard figcaption{font-size:13.5px}}
+@media(max-width:560px){.orow{flex-wrap:wrap;gap:6px 10px}.orow .nm{flex-basis:100%}.orow .pr{min-width:0;text-align:left;flex:1}}
+@media(max-width:480px){.btns{flex-direction:column}.btn.reset{flex:1}}
+@media(max-width:400px){.step span{height:34px;padding:0 10px;font-size:13.5px}.step i{width:18px}.step i svg{width:14px;height:14px}}
+@media(max-width:420px){.vgrid{gap:7px}.vcard{flex-basis:calc((100% - 14px)/3)}.vcard figcaption{font-size:13.5px;line-height:18px;height:18px}}
 </style>
 </head>
 <body>
@@ -503,7 +508,7 @@ function renderEstimate(e){
   const B=e.base||[];if(!B[baseI]||B[baseI].soon){baseI=B.findIndex(b=>!b.soon)}
   $("typeList").innerHTML=B.map((b,i)=>'<label class="type'+(b.soon?" soon":"")+'"><input type="radio" name="base" value="'+i+'"'+(i===baseI?" checked":"")+(b.soon?" disabled":"")+'><b>'+esc(b.name)+(b.tag?"<small>"+esc(b.tag)+"</small>":"")+"</b>"+(b.soon?'<span class="soon-tag">준비 중</span>':"<span>"+esc(pTxt(b.price))+"</span>")+"</label>").join("");
   $("typeList").onchange=ev=>{baseI=+ev.target.value;calc()};
-  $("groupList").innerHTML=(e.groups||[]).map((g,gi)=>'<div class="est-group"><h4>'+esc(g.title)+"</h4>"+(g.items||[]).map((it,ii)=>{const k=gi+"-"+ii;if(it.soon)return '<div class="orow soon"><div class="nm">'+esc(it.name)+(it.note?"<small>"+esc(it.note)+"</small>":"")+'</div><div class="pr"><span class="soon-tag">준비 중</span></div></div>';return '<div class="orow" data-k="'+k+'"><div class="nm">'+esc(it.name)+(it.note?"<small>"+esc(it.note)+"</small>":"")+'</div><div class="pr">'+esc(pTxt(it.price))+(it.unit?"<small>"+esc(it.unit)+"</small>":"")+'</div><div class="qty"><button type="button" data-d="-1" aria-label="빼기">−</button><output>'+(qty[k]||0)+'</output><button type="button" data-d="1" aria-label="더하기">+</button></div></div>'}).join("")+"</div>").join("");
+  $("groupList").innerHTML=(e.groups||[]).map((g,gi)=>'<div class="est-group"><h4>'+esc(g.title)+"</h4>"+(g.items||[]).map((it,ii)=>{const k=gi+"-"+ii;if(it.soon)return '<div class="orow soon"><div class="nm">'+esc(it.name)+(it.note?"<small>"+esc(it.note)+"</small>":"")+'</div><div class="pr"></div><div class="qslot"><span class="soon-tag">준비 중</span></div></div>';return '<div class="orow" data-k="'+k+'"><div class="nm">'+esc(it.name)+(it.note?"<small>"+esc(it.note)+"</small>":"")+'</div><div class="pr">'+esc(pTxt(it.price))+(it.unit?"<small>"+esc(it.unit)+"</small>":"")+'</div><div class="qty"><button type="button" data-d="-1" aria-label="빼기">−</button><output>'+(qty[k]||0)+'</output><button type="button" data-d="1" aria-label="더하기">+</button></div></div>'}).join("")+"</div>").join("");
   $("groupList").onclick=ev=>{const b=ev.target.closest("button[data-d]");if(!b)return;const k=b.closest(".orow").dataset.k;qty[k]=Math.max(0,Math.min(99,(qty[k]||0)+ +b.dataset.d));calc()};
   if(partnerI>=(C.partners||[]).length)partnerI=-1;
   $("partnerSel").innerHTML='<button type="button" data-p="-1">선택 안 함</button>'+(C.partners||[]).map((p,i)=>'<button type="button" data-p="'+i+'">'+esc(p.name)+"</button>").join("");

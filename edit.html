@@ -98,6 +98,15 @@ header a:hover{color:var(--rose-d);text-decoration:underline}
 .pcardE:hover{border-color:#e7c9c9;box-shadow:0 4px 14px rgba(161,123,123,.08)}
 .row:hover{border-color:#e7c9c9}
 input.t:hover,textarea.t:hover,select.t:hover{border-color:#e2c3c3}
+@media(max-width:700px){
+  .wrap{padding:14px 12px 110px}.panel{padding:16px 14px 20px}
+  .row{grid-template-columns:1fr 1fr!important}
+  .row>div:has(input[data-text$=".name"]),.row>div:has(input[data-text$=".q"]),.row>div:has(input[data-text$=".hint"]),.row>div:has(textarea),.row>div:has(input[readonly]){grid-column:1/-1}
+  .row .ops{grid-column:1/-1;justify-content:flex-end;padding-top:4px!important}
+  .row:has(.ord){grid-template-columns:44px 1fr!important}.row:has(.ord) .thumb{justify-self:start}
+  .bar{flex-wrap:wrap;gap:8px;padding:10px 12px}.bar .sp{display:none}.state{flex-basis:100%;font-size:14px}
+  .bar .btn{flex:1}
+}
 @media(max-width:1100px){.wrap{grid-template-columns:1fr}.pv{position:relative;top:0;height:80vh}}
 </style>
 </head>
@@ -167,6 +176,7 @@ function rows(p,fields,addLabel,opts={}){
     const v=typeof it==="object"?it[k]:it;const path=p+"."+i+(typeof it==="object"?"."+k:"");
     if(kind==="img")return '<img class="thumb" src="'+esc(viewSrc(v))+'" alt="">';
     if(kind==="chk")return '<div><small>&nbsp;</small><label class="tog'+(v?" on":"")+'"><input type="checkbox" data-chk="'+path+'" data-redraw'+(v?" checked":"")+'>'+nm+'</label></div>';
+    if(kind==="area")return '<div><small>'+nm+'</small><textarea class="t" data-text="'+path+'" rows="2" style="min-height:0;resize:vertical">'+esc(v??"")+'</textarea></div>';
     if(kind==="price")return '<div><small>'+nm+'</small><input class="t" data-price="'+path+'" value="'+esc(v??"")+'" placeholder="예: 50000"></div>';
     if(kind==="lines")return '<div><small>'+nm+'</small><textarea class="t" data-lines="'+path+'" rows="'+Math.max(3,(v||[]).length+1)+'">'+esc((v||[]).join("\n"))+'</textarea></div>';
     if(kind==="zoom")return '<div><small>'+nm+'</small><input class="t" type="number" min="1" max="3" step="0.05" data-float="'+path+'" value="'+esc(v||1)+'"></div>';
@@ -218,7 +228,7 @@ function drawPanel(){
     h+='<div style="margin-top:14px"><button class="btn line sm" data-add="estimate.groups" data-tpl=\''+esc(JSON.stringify({title:"새 묶음",items:[]}))+'\'>+ 옵션 묶음 추가</button></div>';
     h+='<div style="margin-top:20px">'+text("estimate.note","합계 아래 안내 문구")+'</div>';
   }
-  if(tab==="form"){h+='<p class="help">질문과 칸 안에 흰 글씨로 보일 안내 문구예요. 2번 <b>타입</b>은 견적표에서 고른 게 자동으로 들어가요. "추가 옵션"이 들어간 질문에는 견적표 옵션이 자동으로 붙어요.</p>'+rows("form",[["q","질문","text","1fr"],["hint","안내 문구 (칸 크기는 글자 길이에 맞춰 자동으로 늘어나요)","text","2fr"]],"질문 추가",{tpl:{q:"",hint:""}})}
+  if(tab==="form"){h+='<p class="help">질문과 칸 안에 흰 글씨로 보일 안내 문구예요. 2번 <b>타입</b>은 견적표에서 고른 게 자동으로 들어가요. "추가 옵션"이 들어간 질문에는 견적표 옵션이 자동으로 붙어요.</p>'+rows("form",[["q","질문","text","1fr"],["hint","안내 문구 (칸 크기는 글자 길이에 맞춰 자동으로 늘어나요)","area","2fr"]],"질문 추가",{tpl:{q:"",hint:""}})}
   $("panel").innerHTML=h;
 }
 
