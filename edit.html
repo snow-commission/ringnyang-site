@@ -52,6 +52,14 @@ textarea.t{resize:vertical;min-height:90px;line-height:1.65}
 .sl b{display:block;margin-bottom:6px}
 .sl button{display:block;width:100%;margin-top:5px;padding:6px;border:0;border-radius:9px;font-weight:800;background:#fff;color:var(--rose);box-shadow:inset 0 0 0 1.5px #f2b9b9}
 .sl button.on{background:var(--rose);color:#fff;box-shadow:none}
+.pcardE{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px;border:1.5px solid var(--line);border-radius:16px;margin-bottom:10px;background:#fffdfd}
+.pthumb{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--pink-l);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;font-weight:700;border:4px solid #f7b9bf;border-bottom-color:var(--rose)}
+.pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pf{display:grid;gap:8px;min-width:0}
+.pf small{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
+.pf .g3{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.pf .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:640px){.pcardE{grid-template-columns:1fr}}
 .pv{position:sticky;top:76px;height:calc(100vh - 186px);display:flex;flex-direction:column;background:#fff;border-radius:20px;box-shadow:0 6px 22px rgba(161,123,123,.1);overflow:hidden}
 .pv-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:800;color:var(--rose-d)}
 .seg{margin-left:auto;display:flex;background:var(--pink-l);border-radius:999px;padding:3px}
@@ -156,7 +164,19 @@ function drawPanel(){
     h+='<div class="slotgrid">'+g+"</div>";
   }
   if(tab==="guide"){h+=lines("guide","주의사항",HL)+lines("guideReject","거절 사유 (맨 아래 | 목록)","")}
-  if(tab==="partners"){h+='<p class="help">그림에 글자가 있어 잘리면 <b>확대</b>(예: 1.4)와 <b>확대 기준</b>(예: 왼쪽 위)으로 보이는 부분을 고를 수 있어요. 썸네일은 그림 주소를 넣으면 돼요. 아트머그 상품 사진에서 <b>오른쪽 클릭 → 이미지 주소 복사</b>로 가져올 수 있어요.</p>'+rows("partners",[["img","","img","84px"],["name","이름","text","1fr"],["field","분야","text","80px"],["benefit","할인 내용","text","2fr"],["zoom","확대","zoom","70px"],["pos","확대 기준","pos","100px"]],"",{})+'<div style="height:6px"></div>'+rows2links()+'<button class="btn line sm" data-add="partners" data-tpl=\''+esc(JSON.stringify({name:"",field:"일러스트",benefit:"",link:"https://artmug.kr/index.php?channel=view&uid=",img:""}))+'\'>+ 협업 작가 추가</button>'}
+  if(tab==="partners"){
+    h+='<p class="help">작가님 한 분당 카드 하나예요. 카드를 누르면 열릴 <b>작가님 페이지 주소</b>와 <b>썸네일 그림 주소</b>를 넣어 주세요. 그림 주소는 아트머그 상품 사진에서 <b>오른쪽 클릭 → 이미지 주소 복사</b>로 가져올 수 있어요. 그림 속 글자가 잘리면 <b>확대</b>(예: 1.4)와 <b>확대 기준</b>으로 보이는 부분을 고를 수 있어요.</p>';
+    const L=D.partners||[];
+    h+=L.map((x,i)=>{const P="partners."+i+".";const th=x.img?viewSrc(x.img):"";const z=+x.zoom>1?' style="transform:scale('+(+x.zoom)+');transform-origin:'+({"가운데":"50% 50%","위":"50% 0%","아래":"50% 100%","왼쪽":"0% 50%","왼쪽 위":"0% 0%","왼쪽 아래":"0% 100%","오른쪽":"100% 50%","오른쪽 위":"100% 0%","오른쪽 아래":"100% 100%"}[x.pos]||"50% 50%")+'"':"";
+      return '<div class="pcardE"><div class="pthumb">'+(th?'<img src="'+esc(th)+'" alt=""'+z+'>':'<span>그림 없음</span>')+'</div><div class="pf">'
+      +'<div class="g3"><div><small>이름</small><input class="t" data-text="'+P+'name" value="'+esc(x.name)+'" placeholder="예: 양초"></div><div><small>분야</small><input class="t" data-text="'+P+'field" value="'+esc(x.field)+'" placeholder="예: 일러스트"></div><div class="ops"><button class="op" data-mv="partners" data-i="'+i+'" data-d="-1"'+(i?"":" disabled")+' title="위로">↑</button><button class="op" data-mv="partners" data-i="'+i+'" data-d="1"'+(i<L.length-1?"":" disabled")+' title="아래로">↓</button><button class="op del" data-del="partners" data-i="'+i+'" title="삭제">✕</button></div></div>'
+      +'<div><small>할인 내용</small><input class="t" data-text="'+P+'benefit" value="'+esc(x.benefit)+'" placeholder="예: 일러스트 10만원 할인"></div>'
+      +'<div><small>작가님 페이지 주소 (카드를 누르면 열려요)</small><input class="t" data-text="'+P+'link" value="'+esc(x.link)+'" placeholder="https://artmug.kr/..."></div>'
+      +'<div><small>썸네일 그림 주소</small><input class="t" data-text="'+P+'img" data-redraw value="'+esc(x.img)+'" placeholder="https://artmugfile2.cafe24.com/..."></div>'
+      +'<div class="g2"><div><small>확대</small><input class="t" type="number" min="1" max="3" step="0.05" data-float="'+P+'zoom" data-redraw value="'+esc(x.zoom||1)+'"></div><div><small>확대 기준</small><select class="t" data-text="'+P+'pos" data-redraw>'+["가운데","위","아래","왼쪽","왼쪽 위","왼쪽 아래","오른쪽","오른쪽 위","오른쪽 아래"].map(o=>'<option'+((x.pos||"가운데")===o?" selected":"")+'>'+o+'</option>').join("")+'</select></div></div>'
+      +'</div></div>'}).join("");
+    h+='<button class="btn line sm" data-add="partners" data-tpl=\''+esc(JSON.stringify({name:"",field:"일러스트",benefit:"",link:"https://artmug.kr/index.php?channel=view&uid=",img:""}))+'\'>+ 협업 작가 추가</button>';
+  }
   if(tab==="portfolio"){
     h+='<p class="help">위에서부터 순서대로 보여요 (맨 위가 첫 화면). 새 쇼케이스 영상은 유튜브 주소를 붙여 넣으면 <b>맨 위에</b> 들어가요.</p>';
     h+='<div style="display:flex;gap:8px;margin-bottom:14px"><input class="t" id="ytIn" placeholder="유튜브 영상 주소 (예: https://youtu.be/...)"><input class="t" id="ytTitle" placeholder="제목 (예: Panda)" style="max-width:180px"><button class="btn sm" data-ytadd="1" style="white-space:nowrap">맨 위에 추가</button></div>';
@@ -179,7 +199,8 @@ function drawPanel(){
 function rows2links(){return '<div class="fld"><label>작가님 페이지 주소 (카드를 누르면 열려요)</label>'+(D.partners||[]).map((p,i)=>'<input class="t" data-text="partners.'+i+'.link" value="'+esc(p.link)+'" placeholder="'+esc(p.name)+' 작가님 아트머그 주소" style="margin-bottom:6px"><input class="t" data-text="partners.'+i+'.img" value="'+esc(p.img)+'" placeholder="'+esc(p.name)+' 작가님 썸네일 그림 주소" style="margin-bottom:12px;font-size:13px;color:#857878">').join("")+'</div>'}
 
 /* ---------- 입력 처리 ---------- */
-$("tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;drawPanel()}};
+const TAB_SEC={basic:"intro",portfolio:"portfolio",showcase:"showcase",provide:"provide",etc:"steps",partners:"partners",price:"estimate",form:"apply",guide:"guide"};
+$("tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;drawPanel();if(pvReady)$("pvFrame").contentWindow.postMessage({type:"preview-scroll",id:TAB_SEC[tab]},"*")}};
 $("panel").addEventListener("input",e=>{const t=e.target;
   if(t.dataset.text!=null)set(t.dataset.text,t.value);
   if(t.dataset.float!=null)set(t.dataset.float,Math.min(3,Math.max(1,+t.value||1)));
@@ -188,7 +209,7 @@ $("panel").addEventListener("input",e=>{const t=e.target;
   if(t.dataset.chk!=null)set(t.dataset.chk,t.checked);
   if(t.dataset.num==="slots.months")drawPanel();
 });
-$("panel").addEventListener("change",e=>{if(e.target.dataset.lines!=null)drawPanel()});
+$("panel").addEventListener("change",e=>{if(e.target.dataset.lines!=null||e.target.dataset.redraw!=null)drawPanel()});
 $("panel").onclick=e=>{const b=e.target.closest("button,.drop");if(!b||busy)return;
   if(b.dataset.ytadd){const u=$("ytIn").value.trim(),m=u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||u.match(/^([\w-]{11})$/);if(!m){alert("유튜브 영상 주소를 확인해 주세요.");return}D.portfolio=(D.portfolio||[]);D.portfolio.unshift({yt:m[1],title:$("ytTitle").value.trim()});changed();drawPanel();return}
   if(b.dataset.slot){const s=new Set(D.slots.booked||[]);s.has(b.dataset.slot)?s.delete(b.dataset.slot):s.add(b.dataset.slot);D.slots.booked=[...s].sort();changed();drawPanel()}

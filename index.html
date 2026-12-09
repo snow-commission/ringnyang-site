@@ -540,7 +540,7 @@ function goSection(id){if(document.documentElement.dataset.embed&&window.parent!
 // 내용 불러오기 (미리보기 화면에서 보낸 내용이 있으면 그걸 사용)
 (async()=>{
   const q=new URLSearchParams(location.search);
-  if(q.get("preview")){addEventListener("message",e=>{const d=e.data;if(d&&d.type==="content-preview"&&d.data)render(d.data)});(window.opener||window.parent).postMessage({type:"preview-ready"},"*");return}
+  if(q.get("preview")){addEventListener("message",e=>{const d=e.data;if(d&&d.type==="content-preview"&&d.data)render(d.data);if(d&&d.type==="preview-scroll"){const t=document.getElementById(d.id);t&&scrollTo({top:t.getBoundingClientRect().top+scrollY-10,behavior:"smooth"})}});(window.opener||window.parent).postMessage({type:"preview-ready"},"*");return}
   try{const r=await fetch("content.json?v="+Date.now(),{cache:"no-store"});render(await r.json())}catch(err){$("app").insertAdjacentHTML("afterbegin",'<p class="empty">내용을 불러오지 못했어요. 새로고침해 주세요.</p>')}
 })();
 </script>
