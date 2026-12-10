@@ -168,6 +168,10 @@ section:first-child{margin-top:0}
 .type b{display:block;font-size:16px;color:var(--ink)}
 .type small{display:inline-flex;align-items:center;height:20px;font-size:12px;font-weight:800;line-height:1;color:#fff;background:var(--accent);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:2px}
 .type span{font-size:15px;font-weight:700;color:var(--rose)}
+.type .was{display:flex;align-items:center;gap:6px;margin-top:3px;line-height:1.3}
+.type .was s{font-size:13.5px;font-weight:600;color:var(--muted);text-decoration-thickness:1.5px}
+.type .was em{display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;background:#ffe3e3;color:var(--accent);font-size:12px;font-weight:800;line-height:1}
+.type .pv{display:block}
 .type.soon{cursor:default;opacity:.75;background:#faf6f6}.type .soon-tag{margin-top:2px}
 .type:has(input:checked){border-color:var(--rose);background:var(--pink-xl);box-shadow:0 0 0 3px rgba(161,123,123,.12)}
 .type:has(input:focus-visible){outline:2px solid var(--rose);outline-offset:2px}
@@ -525,7 +529,7 @@ addEventListener("message",e=>{const d=e.data;if(e.source===window.parent&&d&&d.
 const qty={};let baseI=0,partnerI=-1;
 function renderEstimate(e){
   const B=e.base||[];if(!B[baseI]||B[baseI].soon){baseI=B.findIndex(b=>!b.soon)}
-  $("typeList").innerHTML=B.map((b,i)=>'<label class="type'+(b.soon?" soon":"")+'"><input type="radio" name="base" value="'+i+'"'+(i===baseI?" checked":"")+(b.soon?" disabled":"")+'><b>'+esc(b.name)+(b.tag?"<small>"+esc(b.tag)+"</small>":"")+"</b>"+(b.soon?'<span class="soon-tag">준비 중</span>':"<span>"+esc(pTxt(b.price))+"</span>")+"</label>").join("");
+  $("typeList").innerHTML=B.map((b,i)=>'<label class="type'+(b.soon?" soon":"")+'"><input type="radio" name="base" value="'+i+'"'+(i===baseI?" checked":"")+(b.soon?" disabled":"")+'><b>'+esc(b.name)+(b.tag?"<small>"+esc(b.tag)+"</small>":"")+"</b>"+(b.soon?'<span class="soon-tag">준비 중</span>':origHtml(b)+'<span class="pv">'+esc(pTxt(b.price))+"</span>")+"</label>").join("");
   $("typeList").onchange=ev=>{baseI=+ev.target.value;calc()};
   $("groupList").innerHTML=(e.groups||[]).map((g,gi)=>'<div class="est-group"><h4>'+esc(g.title)+"</h4>"+(g.items||[]).map((it,ii)=>{const k=gi+"-"+ii;if(it.soon)return '<div class="orow soon"><div class="nm">'+esc(it.name)+(it.note?"<small>"+esc(it.note)+"</small>":"")+'</div><div class="pr"></div><div class="qslot"><span class="soon-tag">준비 중</span></div></div>';return '<div class="orow" data-k="'+k+'"><div class="nm">'+esc(it.name)+(it.note?"<small>"+esc(it.note)+"</small>":"")+'</div><div class="pr">'+esc(pTxt(it.price))+(it.unit?"<small>"+esc(it.unit)+"</small>":"")+'</div><div class="qty"><button type="button" data-d="-1" aria-label="빼기">−</button><output>'+(qty[k]||0)+'</output><button type="button" data-d="1" aria-label="더하기">+</button></div></div>'}).join("")+"</div>").join("");
   $("groupList").onclick=ev=>{const b=ev.target.closest("button[data-d]");if(!b)return;const k=b.closest(".orow").dataset.k;qty[k]=Math.max(0,Math.min(99,(qty[k]||0)+ +b.dataset.d));calc()};
@@ -534,9 +538,11 @@ function renderEstimate(e){
   $("partnerSel").onclick=ev=>{const b=ev.target.closest("button[data-p]");if(!b)return;partnerI=+b.dataset.p;calc()};
   calc();
 }
+// 할인 전 가격: 줄 긋고 할인율 표시
+function origHtml(b){if(!b.orig)return"";const o=pNum(b.orig),p=pNum(b.price);const pct=o>p&&p>0?Math.round((o-p)/o*100):0;return '<span class="was"><s>'+esc(pTxt(b.orig))+"</s>"+(pct?"<em>"+pct+"% 할인</em>":"")+"</span>"}
 function picked(){
   const e=C.estimate||{},out=[];const b=(e.base||[])[baseI];
-  if(b&&!b.soon)out.push({name:"기본 리깅 - "+b.name,price:pNum(b.price),n:1,from:pTilde(b.price||b.from&&"~"),raw:b.price});
+  if(b&&!b.soon)out.push({name:"기본 리깅 - "+b.name,price:pNum(b.price),n:1,from:pTilde(b.price||b.from&&"~"),raw:b.price,orig:b.orig});
   (e.groups||[]).forEach((g,gi)=>(g.items||[]).forEach((it,ii)=>{if(it.soon)return;const n=qty[gi+"-"+ii]||0;if(n)out.push({name:it.name,price:pNum(it.price)*n,n,unit:it.unit,from:pTilde(it.price),raw:it.price})}));
   return out;
 }
@@ -573,7 +579,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitAll());
 function buildText(){
   const e=C.estimate||{},l=picked(),sum=l.reduce((a,x)=>a+x.price,0),p=(C.partners||[])[partnerI];
   const t=["[링냥 리깅 신청서]","","■ 예상 견적"];
-  l.forEach(x=>t.push("- "+x.name+(x.n>1?" ×"+x.n:"")+" : "+(x.n>1||!x.raw?won(x.price)+(x.from?"~":""):pTxt(x.raw))));
+  l.forEach(x=>t.push("- "+x.name+(x.n>1?" ×"+x.n:"")+" : "+(x.n>1||!x.raw?won(x.price)+(x.from?"~":""):pTxt(x.raw))+(x.orig?" (할인 전 "+pTxt(x.orig)+")":"")));
   if(p)t.push("- 협업 작가 : "+p.name+" 작가님 ("+p.benefit+")");
   t.push("예상 금액 : "+won(sum)+(l.some(x=>x.from)?"~":"")+(p?" (협업 할인 전)":""),"","■ 신청서");
   let no=1;(C.form||[]).forEach((q,i)=>{
