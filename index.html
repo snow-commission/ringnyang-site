@@ -44,6 +44,7 @@ section:first-child{margin-top:0}
 .slot strong{display:block;font-size:15px;color:var(--ink);font-weight:800;margin-bottom:6px}.slot strong small{font-size:inherit;font-weight:inherit}
 .slot div{display:flex;justify-content:center;align-items:center;gap:12px;line-height:1.4;font-size:14px;font-weight:700;color:var(--text)}
 .slot span{display:inline-flex;align-items:center;gap:5px}
+.slot span em{font-style:normal;color:inherit;font-weight:inherit;min-width:1.75em;text-align:left}
 
 /* 안내사항 (토끼 얼굴) */
 .bunny{position:relative;max-width:900px;margin:0 auto;padding-top:205px}
@@ -430,7 +431,7 @@ function render(c){
   const s=c.slots||{},n=s.months||5,kinds=s.kinds||["LD","SD"],booked=new Set(s.booked||[]);
   let {y,m}=kstNow();const months=[];
   for(let i=0;i<n;i++){months.push([y,m]);m++;if(m>12){m=1;y++}}
-  $("slots").innerHTML='<div class="slots-head"><b>예약 현황</b><i><span class="dot"></span>예약 가능</i><i><span class="dot on"></span>예약 완료</i></div><div class="slot-row" style="--n:'+n+'">'+months.map(([yy,mm])=>{const key=yy+"-"+String(mm).padStart(2,"0");return '<div class="slot"><strong><small>'+String(yy).slice(2)+"년 </small>"+mm+'월</strong><div>'+kinds.map(k=>'<span>'+k+' <i class="dot'+(booked.has(key+"-"+k)?" on":"")+'"></i></span>').join("")+"</div></div>"}).join("")+"</div>";
+  $("slots").innerHTML='<div class="slots-head"><b>예약 현황</b><i><span class="dot"></span>예약 가능</i><i><span class="dot on"></span>예약 완료</i></div><div class="slot-row" style="--n:'+n+'">'+months.map(([yy,mm])=>{const key=yy+"-"+String(mm).padStart(2,"0");return '<div class="slot"><strong><small>'+String(yy).slice(2)+"년 </small>"+mm+'월</strong><div>'+kinds.map(k=>'<span><em>'+k+'</em><i class="dot'+(booked.has(key+"-"+k)?" on":"")+'"></i></span>').join("")+"</div></div>"}).join("")+"</div>";
 
   // 안내사항
   $("guideList").innerHTML=(c.guide||[]).map(l=>"<p>"+rich(l)+"</p>").join("")+((c.guideReject||[]).length?'<div class="reject">'+c.guideReject.map(l=>"<p>"+rich(l)+"</p>").join("")+"</div>":"");
