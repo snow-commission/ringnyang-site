@@ -11,7 +11,7 @@
     ]
   },
   "slots": {
-    "months": 5,
+    "months": 3,
     "kinds": [
       "LD",
       "SD"
